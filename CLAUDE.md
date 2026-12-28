@@ -1,0 +1,100 @@
+# Meal plan page
+
+A one-page weekly meal planner for Colin and Lydia, served by GitHub Pages at
+https://profhisey.github.io/meal-plan/ from `main`. Everything lives in
+`index.html`: inline CSS, inline JavaScript, no build step. Pages rebuilds
+about a minute after a push.
+
+Colin and Lydia both push to `main`. Pull before you start, and keep each
+commit to one described change, so a bad one is easy to revert.
+
+**This repo is public.** Don't add addresses, neighborhoods, workplaces, email
+addresses or other personal details, here or in the page.
+
+## Food rules
+
+These come from the household. Don't add or change a recipe in a way that
+breaks them.
+
+- **Never:** mushrooms, olives, tofu.
+- **No red meat for Lydia** (beef, pork, lamb). Chicken sausage is fine, but
+  flag it if a brand uses pork casings.
+- **Air fryer first.** The air fryer is a Ninja Crispi Pro: 6 qt and 2.5 qt
+  glass dishes with snap-lock lids, up to 450°F, and only one dish cooks at a
+  time. There is also a gas stove and oven, and a small, simple on/off rice
+  cooker (no pressure cooker yet).
+- **Shopping:** Aldi first. Target and Devon Market are the backups; Devon
+  Market is the place for spice blends, pita, naan and garlic sauce (toum).
+  Don't build a regular meal around an Aldi Find, since those rotate out.
+- **Mexican-style dishes:** plenty of onion and peppers.
+- **Dinners lean on shrimp and chicken thighs.** Meatballs are weekend-only.
+
+### By meal
+
+- **Colin's lunch (`LUNCH`):** one recipe cooked on Sunday, 5 portions,
+  frozen and reheated in a work microwave. Always includes a starch. Runs on
+  a six-week rotation (`rot` 1–6).
+- **Lydia's breakfast (`BFAST`):** eggs, batch-made in the oven or on the
+  stove a week or more at a time, and freezer-friendly. No hard-boiled eggs.
+- **Lydia's lunch (`LYD`):** one serving, cooked fresh at home, usually no
+  starch. Variety is welcome.
+- **Dinners (`DIN`):** for two, and each one makes two nights. Every dinner
+  has an `n2` note on reheating night two. Frozen shortcuts are marked
+  `fresh: true`: the list buys two nights' worth, but they're cooked fresh
+  each night. Dinners marked `left: true` include 2 extra thighs for one of
+  Lydia's lunches.
+
+## How the page works
+
+The script near the end of the file runs in this order:
+
+- `U` is the unit table. `I` is the grocery catalog:
+  `key: [name, section, unit, packSize?, packLabel?]`. Each section must be
+  one of `SECS`. `P` holds pantry staples (`key: name`), which show under
+  "Pantry check" instead of being bought every week.
+- `LUNCH`, `BFAST`, `LYD` and `DIN` are the recipes. Shared fields: `id`, `s`
+  (short name), `n` (full name), `kind`, `act` and `tot` (minutes active and
+  total), `serves`, `af` (the cooking tag), `blurb`, optional `tip`, `ing`,
+  `p` and `steps`.
+  - `ing` is a list of `[catalogKey, quantity, note?]`. The quantity is in the
+    catalog item's unit (lb, eggs, cups of dry rice, or a count). The note,
+    if any, is shown on the card in place of the quantity.
+  - `p` lists pantry staple keys.
+  - Lunches add `rot`, `pro` and `rice`. Dinners add `cat` (filter tags:
+    shrimp, chicken, fish, shortcut, weekend), `n2`, and optional `fresh` and
+    `left`.
+- **Every `ing` key must exist in `I`, and every `p` key in `P`,** or the
+  page stops rendering. The shopping list adds up `ing` quantities across the
+  week's picks by catalog key.
+- The week's plan is `{lunch, bf[], din[], ly[]}`, holding recipe ids. `DEF`
+  is the default week, and `clean()` drops ids it doesn't recognize.
+
+**Don't rename or delete a recipe `id` without a reason.** Saved plans and
+shared week links (`?w=lunch~bf,..~din,..~ly,..`) store ids, and a renamed
+one quietly drops out of someone's week. Adding recipes is always safe.
+
+**Storage.** In a normal browser, the plan, the checkmarks and added items
+save to `localStorage` (key `airfryer-plan-v1`), separately on each device.
+"Copy week link" moves the week's picks from one phone to the other. A copy
+of this page also runs as a Claude artifact, where `window.claude.use("db")`
+provides a shared database (doc `plan/week`, collections `checks` and
+`extras`). Keep that code, meaning `connect()` and the `hot` lines at the
+very end. On GitHub Pages it falls back to local mode on its own.
+
+**Design.** Colors are CSS variables at the top of `<style>`, written with
+`light-dark()` so dark mode follows the phone's setting. The font is Archivo
+from Google Fonts. The page has to work at phone width (375 px) without
+sideways scrolling. Keep the `noindex, nofollow` robots meta tag.
+
+## Checking a change
+
+Serve the folder and open it in a browser, for example with
+`python -m http.server 8000` and then http://localhost:8000. Check that the
+recipe cards, the week board and the shopping list all render, and that the
+browser console shows no errors. Test week links through the server: opening
+the file directly drops the `?w=` part.
+
+## Writing style
+
+American English. Short, plain sentences in recipe steps. Temperatures in
+°F, and cooking tags in the form "400°F · 15–18 min".

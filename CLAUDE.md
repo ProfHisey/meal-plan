@@ -2,8 +2,8 @@
 
 A one-page weekly meal planner for Colin and Lydia, served by GitHub Pages at
 https://profhisey.github.io/meal-plan/ from `main`. The planner lives in
-`index.html`: inline CSS, inline JavaScript, no build step. The recipe book is
-`recipes.html`, and its recipes are in `recipes.js`. Pages rebuilds
+`index.html`: inline CSS, inline JavaScript, no build step. Favorites added
+to the recipe book are in `recipes.js`. Pages rebuilds
 about a minute after a push.
 
 Colin and Lydia both push to `main`. Pull before you start, and keep each
@@ -46,8 +46,8 @@ all kinds. Flag those that break a rule with `flags`.
   `fresh: true`: the list buys two nights' worth, but they're cooked fresh
   each night.
 - **Sides (`SIDES`):** optional fresh sides, sized for two nights for two,
-  picked from a row under the dinners on the board. A dinner can point to
-  one with `side: "<side id>"`, which adds a link on its card.
+  picked from Quick add or the recipe book. A dinner can point to
+  one with `side: "<side id>"`, which adds a link on its page.
 
 ## How the page works
 
@@ -89,13 +89,15 @@ provides a shared database (doc `plan/week`, collections `checks` and
 `extras`). Keep that code, meaning `connect()` and the `hot` lines at the
 very end. On GitHub Pages it falls back to local mode on its own.
 
-**Tabs.** The shopping list is its own view of `index.html`, at `#list`
-(`view()`); every other hash shows the meal plan. The recipe book tab is
-`recipes.html`.
+**Tabs.** `route()` shows one view at a time by hash: `#list`, `#book`,
+`#r-<key>` for one recipe, and the meal plan for anything else. Elements belong to
+a view through `data-view`.
 
-**Favorites.** The ☆ on any recipe saves its id to `localStorage` key
-`airfryer-favs-v1`, on each device, with `bk:` in front for book recipes. The
-Favorites lane at the top of the board adds them to the week in one tap.
+**Favorites.** The meal plan offers only favorites, under Quick add. Everything
+else is added from the book. Each recipe has a shared default in this repo:
+planner recipes are favorites unless they have `fav: false`, and `recipes.js` ones
+only with `fav: true`. Tapping ★ saves the difference on that device, in
+`localStorage` key `airfryer-favs-v1`.
 
 **Design.** Colors are CSS variables at the top of `<style>`, written with
 `light-dark()` so dark mode follows the phone's setting. The font is Archivo
@@ -104,16 +106,22 @@ sideways scrolling. Keep the `noindex, nofollow` robots meta tag.
 
 ## The recipe book
 
-`recipes.html` shows the recipes in `recipes.js` by type, with search. "Add to
-this week" writes the recipe's id to `plan.bk` in the planner's `localStorage`
-key, so both pages must use the same key. If `recipes.js` is missing (as in the
-artifact copy), the planner hides the book and works as before. The two pages
-share a look, but the CSS is copied: change shared styles in both.
+The book tab lists every recipe: the planner's own (`LUNCH`, `BFAST`, `LYD`,
+`DIN`, `SIDES`) plus the household's favorites in `recipes.js` (`BOOK`). `ALL`
+joins them, with keys that are the plain id for planner recipes and `bk:<id>` for
+`BOOK` ones. Picks from `BOOK` go in `plan.bk`. If `recipes.js` is missing (as in
+the artifact copy), the page still works with the planner recipes alone.
+
+Planner recipes get their tags from `tagsOf()`: "Air fryer" from the `af` tag,
+"Bulk" for Colin's lunches and the breakfasts, and the rest from `cat` and `kind`.
+
+Fields for a `recipes.js` recipe:
 
 - Required: `id`, `n` (name), `type` (one of `BOOK_TYPES`), `ing`, `steps`.
 - Optional: `serves`, `time`, `blurb`, `src` (source name), `url`, `by` (who added
   it), `notes`, and `flags`, such as `["red meat"]`, for recipes that break a
   food rule. A flag shows a heads-up; the recipe can still be added to the week.
+- `fav: true` makes it a favorite on both phones by default.
 - `tags`: any of `BOOK_TAGS`. "Air fryer" means it cooks in the air fryer; "Bulk"
   means a big batch for leftovers or the freezer. They show as filters.
 - `ing` is a list of `[text, key?, quantity?]`. A plain string is a subheading.
@@ -129,7 +137,7 @@ share a look, but the CSS is copied: change shared styles in both.
 
 Serve the folder and open it in a browser, for example with
 `python -m http.server 8000` and then http://localhost:8000. Check that the
-recipe cards, the week board and the shopping list all render, and that the
+recipe book, a single recipe, the week board and the shopping list all render, and that the
 browser console shows no errors. Test week links through the server: opening
 the file directly drops the `?w=` part.
 

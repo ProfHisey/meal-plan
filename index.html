@@ -39,7 +39,7 @@ nav.scroll{display:flex;gap:6px;padding-bottom:16px}
 .tabs a{flex:0 1 200px;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border-radius:10px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;text-align:center;line-height:1.15}
 .tabs a:hover{background:rgba(255,255,255,.15)}
 .tabs a[aria-current]{background:#fff;color:#a52d14}
-.fav{border:0;background:none;width:44px;height:44px;margin:-12px -12px -12px 0;font-size:24px;line-height:1;color:var(--mute);border-radius:10px;flex:none}
+.fav{border:0;background:none;width:44px;height:44px;font-size:24px;line-height:1;color:var(--mute);border-radius:10px;flex:none}
 .fav[aria-pressed=true]{color:var(--red)}
 nav.scroll a{flex:none;color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.15);font-weight:600;font-size:15px}
 nav.scroll a:hover{background:rgba(255,255,255,.28)}
@@ -53,8 +53,7 @@ nav.scroll a:hover{background:rgba(255,255,255,.28)}
 
 .weekgrid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);margin-top:22px}
 .board{display:grid;column-gap:36px;grid-template-columns:minmax(0,1fr);align-items:start}
-@media(min-width:920px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}#lane-fav{grid-column:1/-1}}
-body:not(.shop) #list,body.shop>header,body.shop>section:not(#list),body.shop>footer{display:none}
+@media(min-width:920px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-column:1/-1}}
 .lane{border-top:3px solid var(--ink);padding-block:14px 22px}
 .lanehead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;margin-bottom:12px}
 .lanehead h3{font-size:24px}
@@ -76,8 +75,6 @@ select,input[type=text]{min-height:44px;font-size:16px;border:1.5px solid var(--
 .x:hover{background:var(--tint);color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sides{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px}
-.subsec{margin-top:44px}
-.subsec h3{font-size:30px;margin-bottom:6px}
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
 .btn.ghost{background:transparent;color:var(--ink)}
 
@@ -114,25 +111,46 @@ select,input[type=text]{min-height:44px;font-size:16px;border:1.5px solid var(--
 .col ol{margin:6px 0 0;padding-left:22px}
 .col li{margin-bottom:6px}
 
-.filters{margin-top:18px}
-.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));margin-top:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.card[hidden]{display:none}
-.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--red)}
-.ctop .rot{color:var(--mute)}
-.card h4{font-size:24px}
 .meta{font-size:14px;color:var(--mute)}
 .tag{display:inline-block;background:var(--sun);color:#1c1714;font-weight:800;font-stretch:84%;padding:3px 9px;border-radius:5px;font-size:15px;align-self:flex-start}
 .tip{font-size:14px}
 .tip b{color:var(--red)}
-details.how summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
-.ing,.steps{margin:6px 0 10px;padding-left:20px;font-size:15px}
-.ing li,.steps li{margin-bottom:4px}
-.ing .where{font-size:13px;color:var(--red);font-weight:700}
-.ing .pant{list-style:none;margin-left:-20px;color:var(--mute);font-size:14px}
 .add{margin-top:auto;min-height:44px;border-radius:10px;border:1.5px solid var(--red);background:transparent;color:var(--red);font-weight:700}
 .add[aria-pressed=true]{background:var(--red);color:#fff}
 
+input[type=search]{width:100%;max-width:520px;min-height:48px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 14px;margin-bottom:14px}
+.type{border-top:3px solid var(--ink);padding-top:12px;margin-top:30px}
+.type h3{font-size:26px}
+.rows{list-style:none;margin:6px 0 0;padding:0}
+.rows a{flex:1;padding:12px 0;text-decoration:none}
+.rows b{font-size:18px;line-height:1.3}
+.rows a:hover b{text-decoration:underline}
+.rows .meta{display:block}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+#one h2{margin:8px 0;overflow-wrap:anywhere}
+.flag{margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.acts .add{margin:0;padding:0 16px}
+.cook{display:grid;gap:28px 44px;margin-top:22px}
+@media(min-width:820px){.cook{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+.cook h3{font-size:26px;border-top:3px solid var(--ink);padding-top:12px}
+.cook h4{font-size:18px;margin:18px 0 2px;color:var(--red)}
+.cook label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px;cursor:pointer}
+.cook input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--red)}
+.cook label:has(:checked){text-decoration:line-through;color:var(--mute)}
+.cook ol{margin:12px 0 0;padding-left:26px;font-size:18px}
+.cook li{margin-bottom:14px}
+.margin{white-space:pre-line;background:var(--tint);border-radius:14px;padding:16px;margin-top:24px}
+.rows li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+#types,#tags{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 10px;padding:3px 20px}
+#types .chip,#tags .chip{flex:none}
+@media(min-width:920px){#types,#tags{flex-wrap:wrap}}
+.rows .plus{width:44px;height:44px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:none;font-size:20px;font-weight:700;color:var(--red)}
+.rows .plus[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.quick{background:var(--tint);border-radius:16px;padding:16px 18px 20px;margin-block:0 22px}
+.seg{display:flex;gap:4px 18px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{min-height:40px;padding:0;border:0;border-bottom:3px solid transparent;background:none;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
 .notes{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:24px}
 .notes h3{font-size:22px;margin-bottom:6px;padding-top:12px;border-top:3px solid var(--ink)}
 .notes ul{margin:0;padding-left:20px}
@@ -141,32 +159,32 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
-<nav class="tabs" aria-label="Pages"><a href="#week" id="tab-week">Meal plan</a><a href="#list" id="tab-list">Shopping list</a><a href="recipes.html" id="booklink" hidden>Recipe book</a></nav>
+<nav class="tabs" aria-label="Pages"><a href="#week" id="tab-week">Meal plan</a><a href="#list" id="tab-list">Shopping list</a><a href="#book" id="tab-book">Recipe book</a></nav>
 
-<header class="band">
+<header class="band" data-view="plan">
   <div class="wrap">
     <h1>Air fryer meal plan</h1>
-    <p class="lede">Colin's lunches get cooked once on Sunday and frozen. Lydia gets make-ahead egg breakfasts that last a week or more, plus fresh lunches without starch. Dinners for two stay easy, with shrimp and chicken thighs first. Everything comes from Aldi unless a card says Devon Market or Target.</p>
+    <p class="lede">Colin's lunches get cooked once on Sunday and frozen. Lydia gets make-ahead egg breakfasts that last a week or more, plus fresh lunches without starch. Dinners for two stay easy, with shrimp and chicken thighs first. Everything comes from Aldi unless a recipe says Devon Market or Target.</p>
     <nav class="scroll" aria-label="Sections">
-      <a href="#week">This week</a><a href="#sunday">Sunday prep</a><a href="#dinners">Dinners</a><a href="#lydia-lunch">Lydia's lunches</a><a href="#breakfast">Breakfasts</a><a href="#colin-lunch">Colin's lunches</a><a href="#notes">Kitchen notes</a>
+      <a href="#week">This week</a><a href="#sunday">Sunday prep</a><a href="#notes">Kitchen notes</a>
     </nav>
   </div>
 </header>
 
-<section id="week" class="sec">
+<section id="week" class="sec" data-view="plan">
   <div class="wrap">
     <div class="head">
       <h2>This week</h2>
       <p id="mode" class="mode">Connecting…</p>
     </div>
-    <p class="intro">Pick this week's meals here. The Shopping list tab builds itself from your picks. Tap ☆ on any recipe to keep it in Favorites.</p>
+    <p class="intro">Add favorites with one tap. Everything else is in the Recipe book. The shopping list builds itself from your picks.</p>
     <div class="listbtns">
       <button class="btn ghost" id="share" type="button">Copy week link</button>
       <button class="btn ghost" id="newweek" type="button">New week</button>
     </div>
     <div class="weekgrid">
       <div class="board">
-        <div class="lane" id="lane-fav"></div>
+        <div class="quick" id="lane-fav"></div>
         <div class="lane" id="lane-colin"></div>
         <div class="lane" id="lane-din"></div>
         <div class="lane" id="lane-bf"></div>
@@ -177,7 +195,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
   </div>
 </section>
 
-<section id="list" class="sec" aria-labelledby="listtitle">
+<section class="sec" data-view="list" aria-labelledby="listtitle">
   <div class="wrap">
       <div class="list">
         <div class="listhead"><h2 id="listtitle">Shopping list</h2><span id="count" class="sub"></span></div>
@@ -196,7 +214,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
   </div>
 </section>
 
-<section id="sunday" class="sec alt">
+<section id="sunday" class="sec alt" data-view="plan">
   <div class="wrap">
     <h2>Sunday: one session, a week of food</h2>
     <p class="intro">Everything happens in this order. The rice cooker and oven run on their own while the air fryer handles one batch at a time.</p>
@@ -205,48 +223,34 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
   </div>
 </section>
 
-<section id="dinners" class="sec">
+<section class="sec" data-view="book">
   <div class="wrap">
-    <h2>Dinners for two</h2>
-    <p class="intro">Eighteen dinners, and every one makes two nights for two. Cook Monday, eat Monday and Tuesday; cook Wednesday, eat Wednesday and Thursday. Three picks cover the week. Each card says how to reheat night two. The Aldi shortcuts are the exception: the list buys two nights' worth, but you cook them fresh each night, since reheating battered fish or taquitos takes as long as cooking them.</p>
-    <div class="chips filters" id="filters" role="group" aria-label="Filter dinners"></div>
-    <div class="cards" id="din-cards"></div>
-    <div class="subsec">
-      <h3>Sides</h3>
-      <p class="intro">A fresh side for dinners that need one. Pick it under the dinners on the board and the list adds its groceries.</p>
-      <div class="cards" id="side-cards"></div>
-    </div>
+    <h2 style="margin-bottom:16px">Recipe book</h2>
+    <label class="vh" for="q">Search recipes</label>
+    <input type="search" id="q" placeholder="Search by name or ingredient" autocomplete="off">
+    <div class="chips" id="types" role="group" aria-label="Filter by type"></div>
+    <div class="chips" id="tags" role="group" aria-label="Filter by tag"></div>
+    <div id="rows"></div>
   </div>
 </section>
 
-<section id="lydia-lunch" class="sec alt">
-  <div class="wrap">
-    <h2>Lydia's lunches</h2>
-    <p class="intro">One batch, three servings, no starch. Cook once in the 6 qt dish, eat one, and refrigerate two for the next two days. Two picks cover the week. Each card says how to handle days 2 and 3.</p>
-    <div class="cards" id="ly-cards"></div>
-  </div>
+<section class="sec" data-view="one">
+  <article class="wrap" id="one"></article>
 </section>
 
-<section id="breakfast" class="sec">
-  <div class="wrap">
-    <h2>Lydia's egg breakfasts</h2>
-    <p class="intro">Each batch makes 8 breakfasts or more, all in the oven or one skillet, so the air fryer stays free for lunch. Everything freezes: keep 4 days' worth in the fridge, and microwave the rest straight from frozen.</p>
-    <div class="cards" id="bf-cards"></div>
-  </div>
-</section>
-
-<section id="colin-lunch" class="sec alt">
-  <div class="wrap">
-    <h2>Colin's freezer lunches</h2>
-    <p class="intro">One recipe, five portions, cooked Sunday and frozen, with a starch in every container. It's a six-week rotation and vodka penne is still in it. "New week" moves the rotation forward.</p>
-    <div class="cards" id="colin-cards"></div>
-  </div>
-</section>
-
-<section id="notes" class="sec">
+<section id="notes" class="sec" data-view="plan">
   <div class="wrap">
     <h2>Kitchen notes</h2>
     <div class="notes">
+      <div>
+        <h3>How the batches work</h3>
+        <ul>
+          <li><b>Dinners:</b> each one makes two nights for two, and three picks cover the week. Cook Monday, eat Monday and Tuesday. Aldi shortcuts are the exception: the list buys two nights' worth, but you cook them fresh each night.</li>
+          <li><b>Lydia's lunches:</b> one batch, three servings, no starch. Eat one and refrigerate two. Two picks cover the week.</li>
+          <li><b>Breakfasts:</b> each batch makes 8 or more and freezes. Keep 4 days' worth in the fridge and microwave the rest straight from frozen.</li>
+          <li><b>Colin's lunches:</b> one recipe, five portions, cooked Sunday and frozen. It's a six-week rotation, and "New week" moves it forward.</li>
+        </ul>
+      </div>
       <div>
         <h3>The Crispi Pro</h3>
         <ul>
@@ -310,7 +314,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
   </div>
 </section>
 
-<footer><div class="wrap">Protein figures are rough estimates per serving. Air fryer times are starting points: check doneness with a thermometer the first time you make each recipe.</div></footer>
+<footer data-view="plan"><div class="wrap">Protein figures are rough estimates per serving. Air fryer times are starting points: check doneness with a thermometer the first time you make each recipe.</div></footer>
 
 <p id="listnote" class="note" role="status"></p>
 
@@ -613,20 +617,34 @@ LUNCH.forEach(r=>{r.g="lunch";R[r.id]=r});BFAST.forEach(r=>{r.g="bf";R[r.id]=r})
 /* recipe book (recipes.js); empty if that file is missing or broken */
 const BOOK=Array.isArray(window.BOOK)?window.BOOK:[],BK={};
 BOOK.forEach(r=>{BK[r.id]=r});
-const FILTERS=[["all","All"],["shrimp","Shrimp"],["chicken","Chicken"],["fish","Fish"],["shortcut","Aldi shortcuts"],["weekend","Weekend"]];
+/* every recipe in one list. k is the id, with "bk:" in front for recipe book ones */
+const TYPE={lunch:"Lunches",ly:"Lunches",bf:"Breakfast",din:"Dinners",sd:"Sides"},WHO={lunch:"Colin's lunch",ly:"Lydia's lunch"};
+const CAT={shrimp:"Shrimp",chicken:"Chicken",fish:"Fish",shortcut:"Aldi shortcut",weekend:"Weekend"};
+function tagsOf(r){
+  const t=[];
+  if(/°F|Per the/.test(r.af)&&!/^Oven/.test(r.af))t.push("Air fryer");
+  if(r.g==="lunch"||r.g==="bf")t.push("Bulk");
+  for(const c in CAT)if((r.cat||[]).includes(c)||r.kind.toLowerCase().startsWith(c))t.push(CAT[c]);
+  return t;
+}
+const ALL=[...Object.values(R).map(r=>({k:r.id,g:r.g,id:r.id,r,type:TYPE[r.g],tags:tagsOf(r),fav:r.fav!==false,meta:[WHO[r.g],r.tot+" min",r.serves]})),
+  ...BOOK.map(r=>({k:"bk:"+r.id,g:"bk",id:r.id,r,type:r.type,tags:r.tags||[],fav:r.fav===true,meta:[r.time,r.serves&&"Serves "+r.serves]}))];
+const BYKEY=new Map(ALL.map(e=>[e.k,e]));
+const TYPES=[...new Set(["Breakfast","Lunches",...(window.BOOK_TYPES||["Dinners","Sides"]),...ALL.map(e=>e.type)])].filter(t=>ALL.some(e=>e.type===t));
+const TAGS=[...new Set(["Air fryer","Bulk",...Object.values(CAT),...(window.BOOK_TAGS||[]),...ALL.flatMap(e=>e.tags)])].filter(t=>ALL.some(e=>e.tags.includes(t)));
+const fold=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ALL.forEach(e=>{e.text=fold([e.r.n,e.type,...e.tags,e.r.blurb||"",...e.r.ing.map(x=>typeof x==="string"?x:e.g==="bk"?x[0]:I[x[0]][0])].join(" "))});
 
 /* ---------- state ---------- */
 const DEF={lunch:"teriyaki",bf:["bites"],din:["fajitas","garlic-shrimp","honey-salmon"],ly:["salmon-salad","chicken-wraps"],sd:[],bk:[]};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let plan=clone(DEF),checks={},extras=[],mode="connecting",db=null,planHeard=false,filter="all";
 const LS="airfryer-plan-v1";
-/* favorites: planner recipe ids, and "bk:"+id for recipe book ones. Always saved per device. */
-const FAV="airfryer-favs-v1";let favs=[];
-function loadFavs(){try{const a=JSON.parse(localStorage.getItem(FAV)||"[]");favs=Array.isArray(a)?a.filter(x=>typeof x==="string"):[]}catch(e){}}
-function toggleFav(id){loadFavs();favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];try{localStorage.setItem(FAV,JSON.stringify(favs))}catch(e){}renderBoard();syncFavs()}
-function syncFavs(){document.querySelectorAll("[data-fav]").forEach(b=>{const on=favs.includes(b.dataset.fav);b.setAttribute("aria-pressed",String(on));b.textContent=on?"★":"☆"})}
-/* tabs: the shopping list is its own view at #list */
-function view(h){const shop=h==="#list";document.body.classList.toggle("shop",shop);$("tab-week").toggleAttribute("aria-current",!shop);$("tab-list").toggleAttribute("aria-current",shop);if(shop)scrollTo({top:0,behavior:"instant"})}
+/* favorites: each recipe has a shared default (e.fav, set in this repo). A phone saves only what it changed, as {key:true|false}. */
+const FAV="airfryer-favs-v1";let favs={};
+const isFav=k=>Object.hasOwn(favs,k)?!!favs[k]:!!(BYKEY.get(k)||{}).fav;
+function loadFavs(){try{const o=JSON.parse(localStorage.getItem(FAV)||"{}");favs=o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch(e){}}
+function toggleFav(k){loadFavs();const v=!isFav(k);delete favs[k];if(isFav(k)!==v)favs[k]=v;try{localStorage.setItem(FAV,JSON.stringify(favs))}catch(e){}renderBoard();syncBook()}
 
 function clean(d){
   d=d&&typeof d==="object"?d:{};
@@ -688,11 +706,11 @@ function toggle(g,id){
   savePlan();renderAll();
 }
 function pick3(){
-  const out=[];
-  for(const c of ["shrimp","chicken",Math.random()<.5?"fish":"shortcut"]){
-    const pool=DIN.filter(r=>r.cat.includes(c)&&!r.cat.includes("weekend")&&r.id!=="naan-pizza"&&!out.includes(r.id)&&(c==="fish"||c==="shortcut"||!r.fresh));
-    if(pool.length)out.push(pool[Math.floor(Math.random()*pool.length)].id);
-  }
+  const out=[],pool=DIN.filter(r=>isFav(r.id)&&!r.cat.includes("weekend")&&r.id!=="naan-pizza");
+  const from=l=>{l=l.filter(r=>!out.includes(r.id));if(l.length)out.push(l[Math.floor(Math.random()*l.length)].id)};
+  for(const c of ["shrimp","chicken",Math.random()<.5?"fish":"shortcut"])from(pool.filter(r=>r.cat.includes(c)&&(c==="fish"||c==="shortcut"||!r.fresh)));
+  while(out.length<3&&out.length<pool.length)from(pool);
+  if(!out.length){note("No favorite dinners to pick from. Tap ☆ on a few in the recipe book.");return}
   plan.din=out;savePlan();renderAll();
 }
 
@@ -717,74 +735,97 @@ function buyText(k,q){
   return pack?base+" · "+packs+" × "+pl:base;
 }
 function where(k){const sec=I[k][1];return sec==="Devon Market"||sec==="Target"?` <span class="where">${sec}</span>`:""}
-function ingLine([k,q,nt]){return `<li>${I[k][0]}${where(k)}: <b>${nt||qtyText(k,q)}</b></li>`}
+function ingLine([k,q,nt]){return `${I[k][0]}${where(k)}: <b>${nt||qtyText(k,q)}</b>`}
 
-/* ---------- render: cards ---------- */
-function card(r){
-  const sel=r.g==="lunch";
-  return `<article class="card" id="r-${r.id}" data-cats="${(r.cat||[]).join(" ")}">
-  <div class="ctop"><span>${r.kind}</span>${r.rot?`<span class="rot">Rotation week ${r.rot}</span>`:""}<button class="fav" type="button" data-fav="${r.id}" aria-label="Favorite: ${r.n}"></button></div>
-  <h4>${r.n}</h4>
-  <p class="meta">${r.act} min active · ${r.tot} min total · ${r.serves}${r.pro?" · "+r.pro:""}</p>
-  <span class="tag">${r.af}</span>
-  <p>${r.blurb}</p>
-  ${r.tip?`<p class="tip"><b>Tip:</b> ${r.tip}</p>`:""}
-  ${r.n2?`<p class="tip"><b>Night 2:</b> ${r.n2}</p>`:""}
-  ${r.side?`<p class="tip"><b>Side:</b> <a href="#r-${r.side}">${R[r.side].n}</a> goes well with this.</p>`:""}
-  ${r.keep?`<p class="tip"><b>Days 2–3:</b> ${r.keep}</p>`:""}
-  <details class="how"><summary>Ingredients & steps</summary>
-  <ul class="ing">${r.ing.map(ingLine).join("")}${r.p&&r.p.length?`<li class="pant">Pantry: ${r.p.map(k=>P[k].toLowerCase()).join(", ")}</li>`:""}</ul>
-  <ol class="steps">${r.steps.map(s=>`<li>${s}</li>`).join("")}</ol></details>
-  <button class="add" type="button" data-tog="${r.g}" data-id="${r.id}" aria-pressed="false">${sel?"Make it this week's lunch":"Add to this week"}</button>
-  </article>`;
+/* ---------- render: recipe book ---------- */
+const metaLine=e=>[...e.meta,...e.tags].filter(Boolean).join(" · ");
+let bookTags=new Set();
+function renderBook(){
+  const words=fold($("q").value).split(/\s+/).filter(Boolean);
+  const hits=ALL.filter(e=>(filter==="all"||e.type===filter)&&[...bookTags].every(t=>t==="fav"?isFav(e.k):e.tags.includes(t))&&words.every(w=>e.text.includes(w)));
+  $("types").innerHTML=["all",...TYPES].map(t=>`<button class="chip" type="button" data-filter="${esc(t)}" aria-pressed="${t===filter}">${t==="all"?"All":esc(t)} <span class="sub" style="color:inherit">${t==="all"?ALL.length:ALL.filter(e=>e.type===t).length}</span></button>`).join("");
+  $("tags").innerHTML=["fav",...TAGS].map(t=>`<button class="chip" type="button" data-tag="${esc(t)}" aria-pressed="${bookTags.has(t)}">${t==="fav"?"★ Favorites":esc(t)}</button>`).join("");
+  $("rows").innerHTML=TYPES.map(t=>{
+    const l=hits.filter(e=>e.type===t).sort((a,b)=>a.r.n.localeCompare(b.r.n));
+    return l.length?`<section class="type"><h3>${esc(t)}</h3><ul class="rows">${l.map(e=>`<li><a href="#r-${esc(e.k)}"><b>${esc(e.r.n)}</b><span class="meta">${esc(metaLine(e))}</span></a><button class="fav" type="button" data-fav="${esc(e.k)}" aria-label="Favorite: ${esc(e.r.n)}"></button><button class="plus" type="button" data-tog="${e.g}" data-id="${esc(e.id)}" aria-label="Add to this week: ${esc(e.r.n)}"></button></li>`).join("")}</ul></section>`:"";
+  }).join("")||'<p class="empty" style="margin-top:24px">Nothing matches. Try another word, or turn off a filter.</p>';
+  syncBook();
 }
-function renderCards(){
-  $("din-cards").innerHTML=DIN.map(card).join("");
-  $("side-cards").innerHTML=SIDES.map(card).join("");
-  $("ly-cards").innerHTML=LYD.map(card).join("");
-  $("bf-cards").innerHTML=BFAST.map(card).join("");
-  $("colin-cards").innerHTML=LUNCH.map(card).join("");
-  $("filters").innerHTML=FILTERS.map(([k,l])=>`<button class="chip" type="button" data-filter="${k}" aria-pressed="false">${l} <span class="sub">${k==="all"?DIN.length:DIN.filter(r=>r.cat.includes(k)).length}</span></button>`).join("");
+function renderOne(e){
+  const r=e.r,bk=e.g==="bk",src=bk&&(r.src||r.url),safe=/^https?:/.test(r.url||"");
+  const tick=h=>`<label><input type="checkbox"><span>${h}</span></label>`;
+  const tips=bk?[]:[["Tip",r.tip],["Night 2",r.n2],["Side",r.side&&`<a href="#r-${r.side}">${R[r.side].n}</a> goes well with this.`],["Days 2–3",r.keep]].filter(x=>x[1]);
+  $("one").innerHTML=`<a class="back" href="#book">‹ Recipe book</a>
+  <h2>${esc(r.n)}</h2>
+  <p class="meta">${esc([e.type,bk?"":r.act+" min active",...e.meta,r.pro,...e.tags].filter(Boolean).join(" · "))}</p>
+  ${src||r.by?`<p class="meta">${src?"From "+(safe?`<a href="${esc(r.url)}" rel="noopener">${esc(src)}</a>`:esc(src)):""}${src&&r.by?" · ":""}${r.by?"Added by "+esc(r.by):""}</p>`:""}
+  ${r.af?`<p class="flag"><span class="tag">${r.af}</span></p>`:""}
+  ${r.flags&&r.flags.length?`<p class="flag"><span class="tag">Heads up: ${esc(r.flags.join(", "))}</span></p>`:""}
+  ${r.blurb?`<p class="intro" style="margin-top:12px">${bk?esc(r.blurb):r.blurb}</p>`:""}
+  <div class="acts"><button class="add" type="button" data-tog="${e.g}" data-id="${esc(e.id)}"></button><button class="btn ghost" type="button" id="favbtn" data-fav="${esc(e.k)}"></button>${navigator.wakeLock?'<button class="btn ghost" type="button" id="awake"></button>':""}</div>
+  <div class="cook"><section><h3>Ingredients</h3>${r.ing.map(x=>typeof x==="string"?`<h4>${esc(x)}</h4>`:tick(bk?esc(x[0]):ingLine(x))).join("")}${!bk&&r.p&&r.p.length?`<p class="meta" style="margin-top:10px">Pantry: ${r.p.map(k=>P[k].toLowerCase()).join(", ")}</p>`:""}</section>
+  <section><h3>Steps</h3><ol>${r.steps.map(s=>`<li>${bk?esc(s):s}</li>`).join("")}</ol>${tips.map(([a,b])=>`<p class="tip"><b>${a}:</b> ${b}</p>`).join("")}${r.notes?`<p class="margin"><b>Notes</b>\n${esc(r.notes)}</p>`:""}</section></div>`;
+  syncBook();syncAwake();
 }
-function renderFilter(){
-  document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===filter)));
-  document.querySelectorAll("#din-cards .card").forEach(c=>{c.hidden=filter!=="all"&&!c.dataset.cats.split(" ").includes(filter)});
-}
-function syncCards(){
-  document.querySelectorAll(".add").forEach(b=>{
-    const g=b.dataset.tog,id=b.dataset.id;
-    const on=g==="lunch"?plan.lunch===id:plan[g].includes(id);
-    b.setAttribute("aria-pressed",String(on));
-    b.textContent=g==="lunch"?(on?"This week's lunch ✓":"Make it this week's lunch"):(on?"On this week ✓":"Add to this week");
-    b.disabled=mode==="readonly";
+const picked=(g,id)=>g==="lunch"?plan.lunch===id:plan[g].includes(id);
+function syncBook(){
+  document.querySelectorAll("[data-fav]").forEach(b=>{const on=isFav(b.dataset.fav);b.setAttribute("aria-pressed",String(on));b.textContent=(on?"★":"☆")+(b.id==="favbtn"?" Favorite":"")});
+  document.querySelectorAll(".add,.plus").forEach(b=>{
+    const g=b.dataset.tog,on=picked(g,b.dataset.id);
+    b.setAttribute("aria-pressed",String(on));b.disabled=mode==="readonly";
+    b.textContent=b.className==="plus"?(on?"✓":"+"):g==="lunch"?(on?"This week's lunch ✓":"Make it this week's lunch"):(on?"On this week ✓":"Add to this week");
   });
 }
 
+/* ---------- keep the screen on ---------- */
+let lock=null;
+function syncAwake(){const b=$("awake");if(b){b.setAttribute("aria-pressed",String(!!lock));b.textContent=lock?"Screen stays on ✓":"Keep screen on"}}
+async function awake(){
+  if(lock){const l=lock;lock=null;await l.release()}
+  else try{const l=await navigator.wakeLock.request("screen");lock=l;l.addEventListener("release",()=>{if(lock===l)lock=null;syncAwake()})}catch(e){note("This phone didn't allow it. Low power mode can block it.")}
+  syncAwake();
+}
+
+/* ---------- tabs: #list, #book, #r-<key> (one recipe); anything else is the meal plan ---------- */
+let cur=null,bookY=0;
+function route(h,back){
+  if(h===cur)return;
+  let k="";try{k=decodeURIComponent(h)}catch(e){}
+  const was=document.body.dataset.v,e=k.startsWith("#r-")&&BYKEY.get(k.slice(3)),v=h==="#list"?"list":e?"one":h==="#book"||k.startsWith("#r-")?"book":"plan";
+  if(was==="book"&&!back)bookY=scrollY;
+  cur=h;document.body.dataset.v=v;
+  if(lock)awake();
+  document.querySelectorAll("[data-view]").forEach(x=>{x.hidden=x.dataset.view!==v});
+  [["tab-week",v==="plan"],["tab-list",v==="list"],["tab-book",v==="book"||v==="one"]].forEach(([id,on])=>on?$(id).setAttribute("aria-current","page"):$(id).removeAttribute("aria-current"));
+  if(e)renderOne(e);
+  if(v==="book")renderBook();
+  if(v!=="plan")scrollTo({top:v==="book"&&was==="one"?bookY:0,behavior:"instant"});
+  else if(was&&was!=="plan"){const t=document.getElementById(k.slice(1));if(t)t.scrollIntoView({behavior:"instant"});else scrollTo({top:0,behavior:"instant"})}
+}
+
 /* ---------- render: board ---------- */
-function chips(list,g){return `<div class="chips">${list.map(r=>`<button class="chip" type="button" data-tog="${g}" data-id="${r.id}" aria-pressed="${plan[g].includes(r.id)}">${r.s}</button>`).join("")}</div>`}
+const QUICK=[["din","Dinners"],["ly","Lydia's lunches"],["lunch","Colin's lunch"],["bf","Breakfasts"],["sd","Sides"],["more","More"]];
+const quickOf=e=>e.g!=="bk"?e.g:{Dinners:"din",Breakfast:"bf",Sides:"sd"}[e.type]||"more";
+let quick="din";
+function rows(keys,none){
+  return keys.length?`<ul class="drows">${keys.map(k=>BYKEY.get(k)).map(e=>`<li><span class="dn"><a href="#r-${esc(e.k)}">${esc(e.r.n)}</a><span class="meta">${esc([e.g==="sd"?"Side":e.g==="bk"?e.type:e.r.kind,...e.meta.slice(e.g==="bk"?0:1)].filter(Boolean).join(" · "))}${e.r.fresh?" (cook each night)":""}</span></span><button class="x" type="button" data-tog="${e.g}" data-id="${esc(e.id)}" aria-label="Remove ${esc(e.r.n)}">×</button></li>`).join("")}</ul>`:none?`<p class="empty">${none}</p>`:"";
+}
 function renderBoard(){
-  const L=R[plan.lunch];
-  const fl=favs.map(f=>f.startsWith("bk:")?{g:"bk",r:Object.hasOwn(BK,f.slice(3))&&BK[f.slice(3)]}:{g:Object.hasOwn(R,f)&&R[f].g,r:Object.hasOwn(R,f)&&R[f]}).filter(x=>x.r);
-  $("lane-fav").innerHTML=`<div class="lanehead"><h3>★ Favorites</h3><span class="sub">Tap one to add it to this week</span></div>
-  ${fl.length?`<div class="chips">${fl.map(({g,r})=>`<button class="chip" type="button" data-tog="${g}" data-id="${esc(r.id)}" aria-pressed="${g==="lunch"?plan.lunch===r.id:plan[g].includes(r.id)}">${esc(g==="bk"?r.n:r.s)}${g==="bk"?"":` <span class="sub" style="color:inherit">· ${{lunch:"Colin's lunch",bf:"breakfast",ly:"Lydia's lunch",din:"dinner",sd:"side"}[g]}</span>`}</button>`).join("")}</div>`:`<p class="empty">None yet. Tap ☆ on a recipe to keep it here.</p>`}`;
+  const L=R[plan.lunch],fl=ALL.filter(e=>isFav(e.k)),tabs=QUICK.filter(([g])=>fl.some(e=>quickOf(e)===g));
+  if(tabs.length&&!tabs.some(([g])=>g===quick))quick=tabs[0][0];
+  $("lane-fav").innerHTML=`<div class="lanehead"><h3>★ Quick add favorites</h3><a class="sub" href="#book">All recipes</a></div>
+  ${tabs.length?`<div class="seg" role="group" aria-label="Meal">${tabs.map(([g,l])=>`<button type="button" data-quick="${g}" aria-pressed="${g===quick}">${l}</button>`).join("")}</div>
+  <div class="chips">${fl.filter(e=>quickOf(e)===quick).map(e=>`<button class="chip" type="button" data-tog="${e.g}" data-id="${esc(e.id)}" aria-pressed="${picked(e.g,e.id)}">${esc(e.r.s||e.r.n)}</button>`).join("")}</div>`:`<p class="empty">No favorites yet. Tap ☆ on a recipe in the recipe book.</p>`}`;
   $("lane-colin").innerHTML=`<div class="lanehead"><h3>Colin · Sunday freezer lunch</h3><span class="sub">5 lunches · rotation week ${L.rot} of ${LUNCH.length}</span></div>
-  <div class="pick"><div><a class="pname" href="#r-${L.id}" style="text-decoration:none">${L.n}</a><p class="meta">${L.pro} · <span class="tag" style="font-size:13px">${L.af}</span></p></div>
-  <label><span class="vh">Change this week's lunch</span><select id="lunchsel">${LUNCH.map(r=>`<option value="${r.id}"${r.id===plan.lunch?" selected":""}>Week ${r.rot}: ${r.s}</option>`).join("")}</select></label></div>`;
-
-  const dl=plan.din.map(id=>R[id]);
-  $("lane-din").innerHTML=`<div class="lanehead"><h3>Dinners for two</h3><span class="sub">${dl.length} picked · ${dl.length*2} nights · 3 covers the week</span></div>
-  ${dl.length?`<ul class="drows">${dl.map(r=>`<li><span class="dn"><a href="#r-${r.id}">${r.n}</a><span class="meta">${r.kind} · ${r.act} min active · ${r.tot} total · 2 nights${r.fresh?" (cook each night)":""}</span></span><button class="x" type="button" data-tog="din" data-id="${r.id}" aria-label="Remove ${r.n}">×</button></li>`).join("")}</ul>`:`<p class="empty">No dinners yet. Pick 3 or browse the menu below.</p>`}
-  <div class="row"><button class="btn" type="button" id="pick3">Pick 3 for me</button>
-  <label><span class="vh">Add a dinner</span><select id="dinadd"><option value="">Add a dinner…</option>${DIN.filter(r=>!plan.din.includes(r.id)).map(r=>`<option value="${r.id}">${r.n}</option>`).join("")}</select></label></div>
-  <div class="sides"><span class="sub">Sides</span>${chips(SIDES,"sd")}</div>`;
-
-  $("lane-bf").innerHTML=`<div class="lanehead"><h3>Lydia · egg breakfasts</h3><span class="sub">One batch covers a week; pick two to stock the freezer</span></div>${chips(BFAST,"bf")}`;
-  $("lane-ly").innerHTML=`<div class="lanehead"><h3>Lydia · lunches</h3><span class="sub">${plan.ly.length} picked · 3 servings each · 2 covers the week</span></div>${chips(LYD,"ly")}`;
-  $("lane-bk").hidden=!BOOK.length;
-  if(BOOK.length)$("lane-bk").innerHTML=`<div class="lanehead"><h3>From the recipe book</h3><a class="sub" href="recipes.html">Browse the book</a></div>
-  ${plan.bk.length?`<ul class="drows">${plan.bk.map(id=>BK[id]).map(r=>`<li><span class="dn"><a href="recipes.html#${esc(r.id)}">${esc(r.n)}</a><span class="meta">${esc([r.type,r.time,r.serves&&"Serves "+r.serves].filter(Boolean).join(" · "))}</span></span><button class="x" type="button" data-tog="bk" data-id="${esc(r.id)}" aria-label="Remove ${esc(r.n)}">×</button></li>`).join("")}</ul>`:""}
-  <label><span class="vh">Add from the recipe book</span><select id="bkadd"><option value="">Add from the book…</option>${BOOK.filter(r=>!plan.bk.includes(r.id)).map(r=>`<option value="${esc(r.id)}">${esc(r.n)}</option>`).join("")}</select></label>`;
-  if(mode==="readonly")document.querySelectorAll(".board button,.board select").forEach(b=>b.disabled=true);
+  <a class="pname" href="#r-${L.id}" style="text-decoration:none">${L.n}</a><p class="meta">${L.pro} · <span class="tag" style="font-size:13px">${L.af}</span></p>`;
+  $("lane-din").innerHTML=`<div class="lanehead"><h3>Dinners for two</h3><span class="sub">${plan.din.length} picked · ${plan.din.length*2} nights · 3 covers the week</span></div>
+  ${rows([...plan.din,...plan.sd],"No dinners yet. Add a favorite, or let the page pick.")}
+  <button class="btn" type="button" id="pick3">Pick 3 for me</button>`;
+  $("lane-bf").innerHTML=`<div class="lanehead"><h3>Lydia · egg breakfasts</h3><span class="sub">One batch covers a week; pick two to stock the freezer</span></div>${rows(plan.bf,"None picked.")}`;
+  $("lane-ly").innerHTML=`<div class="lanehead"><h3>Lydia · lunches</h3><span class="sub">${plan.ly.length} picked · 3 servings each · 2 covers the week</span></div>${rows(plan.ly,"None picked.")}`;
+  $("lane-bk").hidden=!plan.bk.length;
+  $("lane-bk").innerHTML=`<div class="lanehead"><h3>More from the recipe book</h3></div>${rows(plan.bk.map(x=>"bk:"+x))}`;
+  if(mode==="readonly")document.querySelectorAll(".board [data-tog],#pick3").forEach(b=>b.disabled=true);
 }
 
 /* ---------- render: Sunday ---------- */
@@ -851,7 +892,7 @@ function applyChecks(){
   $("count").textContent=tot?`${left} of ${tot} left`:"";
   $("tab-list").textContent="Shopping list"+(left?` (${left})`:"");
 }
-function renderAll(){renderBoard();syncCards();renderSunday();renderList()}
+function renderAll(){renderBoard();syncBook();renderSunday();renderList()}
 
 /* ---------- copy & new week ---------- */
 function listText(){
@@ -883,20 +924,22 @@ async function newWeek(){
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
-  const a=e.target.closest('a[href^="#"]');if(a){view(a.getAttribute("href"));return}
+  const a=e.target.closest('a[href^="#"]');if(a){route(a.getAttribute("href"));return}
   const v=e.target.closest("[data-fav]");if(v){toggleFav(v.dataset.fav);return}
   const t=e.target.closest("[data-tog]");if(t){toggle(t.dataset.tog,t.dataset.id);return}
-  const f=e.target.closest("[data-filter]");if(f){filter=f.dataset.filter;renderFilter();return}
+  const refocus=(a,v)=>[...document.querySelectorAll("["+a+"]")].find(b=>b.getAttribute(a)===v)?.focus();
+  const f=e.target.closest("[data-filter]");if(f){filter=f.dataset.filter;renderBook();refocus("data-filter",filter);return}
+  const g=e.target.closest("[data-tag]");if(g){const k=g.dataset.tag;bookTags.has(k)?bookTags.delete(k):bookTags.add(k);renderBook();refocus("data-tag",k);return}
+  const qk=e.target.closest("[data-quick]");if(qk){quick=qk.dataset.quick;renderBoard();refocus("data-quick",quick);return}
+  if(e.target.closest("#awake")){awake();return}
   const x=e.target.closest("[data-x]");if(x){delExtra(x.dataset.x);return}
   if(e.target.closest("#pick3")){pick3();return}
 });
 document.addEventListener("change",e=>{
   const t=e.target;
   if(t.dataset&&t.dataset.ck){setCheck(t.dataset.ck,t.checked);return}
-  if(t.id==="lunchsel"){toggle("lunch",t.value);return}
-  if(t.id==="dinadd"&&t.value){toggle("din",t.value);return}
-  if(t.id==="bkadd"&&t.value){toggle("bk",t.value);return}
 });
+$("q").addEventListener("input",renderBook);
 $("addform").addEventListener("submit",e=>{e.preventDefault();addExtra($("addname").value,$("addstore").value);$("addname").value=""});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(listText());note("List copied. Paste it into a text or a notes app.")}catch(err){note("Copying isn't allowed here. Long-press to select the list instead.")}});
 $("newweek").addEventListener("click",newWeek);
@@ -923,26 +966,25 @@ async function connect(){
   },()=>{});
 }
 
-/* pick up changes made on the recipe book page or in another tab */
+/* pick up changes made in another tab */
 function resync(){if(mode==="local"){loadLocal();renderAll()}}
-function refav(){loadFavs();renderBoard();syncFavs()}
+function refav(){loadFavs();renderBoard();syncBook()}
 addEventListener("storage",e=>{if(e.key===LS)resync();if(e.key===FAV)refav()});
 addEventListener("pageshow",e=>{if(e.persisted){resync();refav()}});
-addEventListener("hashchange",()=>view(location.hash));
+addEventListener("hashchange",()=>route(location.hash,true));
 
 /* ---------- boot ---------- */
 function start(h){
   h=h||{};
-  if(typeof h.f==="string"&&FILTERS.some(([k])=>k===h.f))filter=h.f;
+  if(typeof h.f==="string"&&TYPES.includes(h.f))filter=h.f;
   if(typeof h.d==="string")$("addname").value=h.d;
-  $("booklink").hidden=!window.BOOK;
   loadLocal();loadFavs();
   let fromLink=false;
   try{
     const w=new URLSearchParams(location.search).get("w");
     if(w){const p=dec(w);if(enc(p)!==enc(plan))checks={};plan=p;fromLink=true;saveLocal();history.replaceState(null,"",location.pathname+location.hash)}
   }catch(e){}
-  renderCards();renderAll();renderFilter();syncFavs();view(location.hash);
+  renderAll();route(location.hash);
   if(fromLink)note("Loaded this week's picks from the link.");
   connect();
 }

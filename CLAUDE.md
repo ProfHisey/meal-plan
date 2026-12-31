@@ -93,6 +93,10 @@ very end. On GitHub Pages it falls back to local mode on its own.
 `#r-<key>` for one recipe, and the meal plan for anything else. Elements belong to
 a view through `data-view`.
 
+**Alexa.** Amazon ended outside access to Alexa lists in July 2024, so "Copy for
+Alexa" (`alexaText()`) copies the unticked items as a request to paste into
+Alexa's chat.
+
 **Favorites.** The meal plan offers only favorites, under Quick add. Everything
 else is added from the book. Each recipe has a shared default in this repo:
 planner recipes are favorites unless they have `fav: false`, and `recipes.js` ones

@@ -209,6 +209,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
         </form>
         <div class="listbtns">
           <button class="btn ghost" id="copy" type="button">Copy list</button>
+          <button class="btn ghost" id="alexa" type="button">Copy for Alexa</button>
         </div>
       </div>
   </div>
@@ -905,6 +906,13 @@ function listText(){
   if(ex.length){out.push("","Added");ex.forEach(x=>out.push("- "+x.name+" ("+(x.store||"Aldi")+")"))}
   return out.join("\n").trim();
 }
+/* Amazon closed its list API in 2024, so this is a request to paste into Alexa's chat, one item per line, unticked items only */
+function alexaText(){
+  const {need,book}=buildList();
+  const l=[...Object.keys(need).filter(k=>!checks[k]).map(k=>I[k][0].replace(/\s*\([^)]*\)/g,"")+" ("+buyText(k,need[k].q).split(" · ")[0]+")"),
+    ...book.filter(x=>!checks[x.k]).map(x=>x.t),...extras.filter(x=>!checks["x-"+x.id]).map(x=>x.name)];
+  return l.length?"Add each line below to my shopping list as its own item:\n"+l.join("\n"):"";
+}
 let armed=0;
 async function newWeek(){
   const btn=$("newweek");
@@ -942,6 +950,7 @@ document.addEventListener("change",e=>{
 $("q").addEventListener("input",renderBook);
 $("addform").addEventListener("submit",e=>{e.preventDefault();addExtra($("addname").value,$("addstore").value);$("addname").value=""});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(listText());note("List copied. Paste it into a text or a notes app.")}catch(err){note("Copying isn't allowed here. Long-press to select the list instead.")}});
+$("alexa").addEventListener("click",async()=>{const t=alexaText();if(!t){note("Everything is ticked off, so there's nothing to send.");return}try{await navigator.clipboard.writeText(t);note("Copied. Open the Alexa app, start a chat, then paste and send. Sending twice may add items twice.",9000)}catch(err){note("Copying isn't allowed here. Use Copy list or select the list by hand.")}});
 $("newweek").addEventListener("click",newWeek);
 $("share").addEventListener("click",async()=>{const u=weekURL();try{await navigator.clipboard.writeText(u);note("Link copied. Text it over: opening it loads this week's picks on that phone.")}catch(err){note("Copy this link: "+u,30000)}});
 

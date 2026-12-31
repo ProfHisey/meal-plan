@@ -66,6 +66,9 @@ select,input[type=text]{min-height:44px;font-size:16px;border:1.5px solid var(--
 .x{width:44px;height:44px;flex:none;border:0;background:none;font-size:22px;color:var(--mute);border-radius:10px}
 .x:hover{background:var(--tint);color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sides{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px}
+.subsec{margin-top:44px}
+.subsec h3{font-size:30px;margin-bottom:6px}
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
 .btn.ghost{background:transparent;color:var(--ink)}
 
@@ -188,6 +191,11 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
     <p class="intro">Eighteen dinners, and every one makes two nights for two. Cook Monday, eat Monday and Tuesday; cook Wednesday, eat Wednesday and Thursday. Three picks cover the week. Each card says how to reheat night two. The Aldi shortcuts are the exception: the list buys two nights' worth, but you cook them fresh each night, since reheating battered fish or taquitos takes as long as cooking them. Cards marked "+ a lunch" also leave enough for one of Lydia's lunches.</p>
     <div class="chips filters" id="filters" role="group" aria-label="Filter dinners"></div>
     <div class="cards" id="din-cards"></div>
+    <div class="subsec">
+      <h3>Sides</h3>
+      <p class="intro">A fresh side for dinners that need one. Pick it under the dinners on the board and the list adds its groceries.</p>
+      <div class="cards" id="side-cards"></div>
+    </div>
   </div>
 </section>
 
@@ -308,6 +316,9 @@ saladkit:["Salad kit (Little Salad Bar)","Produce","kit"],
 slaw:["Coleslaw mix","Produce","bag"],
 onion:["Yellow or white onions","Produce","ct"],
 jalapeno:["Jalapeños","Produce","ct"],
+redonion:["Red onion","Produce","ct"],
+cilantro:["Fresh cilantro","Produce","bunch"],
+mint:["Fresh mint (or basil)","Produce","bunch"],
 snack:["Snap peas or baby carrots","Produce","bag"],
 thighs:["Boneless skinless chicken thighs (Kirkwood)","Meat & seafood","lb"],
 csausage:["Fully cooked chicken sausage (Never Any!)","Meat & seafood","link",4,"pack of 4"],
@@ -491,7 +502,7 @@ tip:"Cook 2 extra cups of rice on an earlier rice night. Cold rice fries best.",
 ing:[["shrimp",2],["jasmine",2,"6 cups cooked, cold"],["eggs",6],["fzpc",1,"3 cups"],["scallions",1]],p:["oil","soy","sesame","garlic"],
 steps:["Air fry the thawed shrimp with oil and salt in two rounds at 400°F for 6–8 minutes each.","Fry the rice in two skillet batches, since a crowded pan steams. For each batch, scramble 3 eggs in oil over high heat and push them aside, then add half the peas and carrots and 1 tsp minced garlic and cook 2 minutes.","Add half the cold rice, press it flat, and let it crisp for 2 minutes. Stir and repeat.","Stir in half the shrimp, 2–3 Tbsp soy sauce, 1 tsp sesame oil and green onions. Repeat for the second batch and refrigerate it."],
 n2:"Microwave covered for 2–3 minutes, or crisp it in a skillet. Fried rice is often better on day two."},
-{id:"honey-garlic",cat:["chicken"],kind:"Chicken thighs",left:true,s:"Honey-garlic chicken",n:"Honey-garlic chicken thighs",act:15,tot:50,serves:"2 nights for 2 + a lunch",af:"400°F · 15–18 min, 2 rounds",
+{id:"honey-garlic",side:"pickled-salad",cat:["chicken"],kind:"Chicken thighs",left:true,s:"Honey-garlic chicken",n:"Honey-garlic chicken thighs",act:15,tot:50,serves:"2 nights for 2 + a lunch",af:"400°F · 15–18 min, 2 rounds",
 blurb:"A sticky glaze made in the microwave and brushed on for the last 2 minutes, with rice and green beans on the side.",
 ing:[["thighs",4],["jasmine",2],["fzbeans",2]],p:["honey","soy","garlic","cornstarch","oil","salt"],
 steps:["Start 2 cups rice.","Season the thighs with oil, salt and pepper. Air fry in two rounds at 400°F for 15–18 minutes each, flipping halfway, to 175°F.","Meanwhile, microwave 6 Tbsp honey, 6 Tbsp soy sauce, 4 tsp minced garlic and 2 tsp cornstarch for 1½–2 minutes, stirring every 30 seconds, until glossy.","Brush the glaze on for the last 2 minutes of each round.","Steam the green beans in the microwave per the bag and serve everything over rice. Refrigerate the second half in the glass dish."],
@@ -517,7 +528,7 @@ blurb:"Chicken chunks and vegetables with jarred pesto, with bread for whoever w
 ing:[["thighs",3],["pesto",1],["tomatoes",2],["zucchini",2],["parm",0.5,"a big handful"],["bread",2,"1 per night"]],p:["oil","salt"],
 steps:["Cut the thighs into chunks and toss with ¼ cup pesto and salt. Toss the cherry tomatoes and zucchini half-moons with oil and salt.","Round one: air fry half the chicken at 400°F for 8 minutes, then add half the vegetables and cook 8 minutes more, shaking once, until the chicken reaches 175°F. Repeat for round two.","Toss with more pesto and parmesan. Serve with bread or over pasta, and refrigerate the second round."],
 n2:"Microwave for 2 minutes, or Recrisp at 375°F for 4–5 minutes. Add a fresh spoon of pesto."},
-{id:"gochujang",cat:["chicken"],kind:"Chicken thighs",left:true,s:"Gochujang chicken",n:"Crispy gochujang chicken",act:15,tot:45,serves:"2 nights for 2 + a lunch",af:"400°F · 12 + 3–4 min, 2 rounds",
+{id:"gochujang",side:"pickled-salad",cat:["chicken"],kind:"Chicken thighs",left:true,s:"Gochujang chicken",n:"Crispy gochujang chicken",act:15,tot:45,serves:"2 nights for 2 + a lunch",af:"400°F · 12 + 3–4 min, 2 rounds",
 blurb:"A sweet-spicy glaze with rice and quick sesame cucumbers. Gochujang comes from Target and keeps for months.",
 ing:[["thighs",3],["gochujang",0.5,"¼ cup"],["jasmine",2],["cukes",2],["scallions",1]],p:["honey","soy","sesame","vinegar","oil","salt"],
 steps:["Start 2 cups rice.","Stir together ¼ cup gochujang, 2 Tbsp honey, 2 Tbsp soy sauce and 2 tsp sesame oil.","Air fry the thighs with oil and salt in two rounds at 400°F: 12 minutes, then brush on the glaze and cook 3–4 minutes more, to 175°F.","Toss one sliced cucumber with a splash of vinegar, salt and sesame oil. Keep the other for night two.","Serve over rice with sliced green onions, and refrigerate the second round."],
@@ -558,12 +569,20 @@ ing:[["fzturkey",2],["crumbs",1,"1 cup"],["eggs",2],["parm",0.5,"⅔ cup"],["mar
 steps:["Thaw 2 lb ground turkey in its sealed packages in cold water, about an hour.","Mix with 1 cup breadcrumbs, 2 eggs, ⅔ cup parmesan, 2 tsp Italian seasoning, 1 tsp garlic powder and 1 tsp salt. Roll into 32 balls.","Air fry in one layer, in two rounds, at 380°F for 10–12 minutes each, to 165°F.","Simmer all the meatballs in marinara for 5 minutes.","Fill 2 hoagie rolls, top with mozzarella, and air fry at 375°F for 2 minutes to melt. Refrigerate the rest in sauce."],
 n2:"Warm the meatballs in their sauce on the stove for 5 minutes, then build and melt fresh subs. Or freeze them in sauce for a future weekend."}
 ];
+const SIDES=[
+{id:"pickled-salad",s:"Pickled carrot salad",n:"Quick-pickled carrot & cucumber salad with herbs",kind:"Side",act:10,tot:15,serves:"2 nights for 2",af:"No cook",
+blurb:"Rice vinegar and a little sugar cut through rich, glazed thighs. It sits while the chicken cooks, and the herbs go in at the end.",
+tip:"For lemon-pepper or shawarma thighs, use red wine vinegar and lemon, parsley and mint, and cherry tomatoes. Skip the sugar and fish sauce and add a drizzle of olive oil.",
+ing:[["carrots",0.5,"½ bag (about 2 cups)"],["cukes",1,"1 English cucumber"],["redonion",1,"¼ of one"],["cilantro",1],["mint",1],["limes",1]],p:["vinegar","honey","soy","salt"],
+steps:["Stir ⅓ cup rice vinegar, 1½ Tbsp sugar or honey, ½ tsp salt, the juice of a lime and 1 tsp fish sauce or soy sauce until the sugar dissolves.","Halve the cucumber lengthwise and slice it thin. Slice ¼ red onion as thin as you can.","Toss the carrots, the onion and half the cucumber with the dressing. Let it sit while the chicken cooks, about 10 minutes. Add a sliced jalapeño or red pepper flakes if you want heat.","Right before serving, chop a big handful of cilantro and mint and toss them in. Chopped peanuts are good on top."],
+n2:"The carrots and onion keep in the dressing for 3–4 days and get better as they sit. Slice the rest of the cucumber in fresh, and add fresh herbs."}
+];
 const R={};
-LUNCH.forEach(r=>{r.g="lunch";R[r.id]=r});BFAST.forEach(r=>{r.g="bf";R[r.id]=r});LYD.forEach(r=>{r.g="ly";R[r.id]=r});DIN.forEach(r=>{r.g="din";R[r.id]=r});
+LUNCH.forEach(r=>{r.g="lunch";R[r.id]=r});BFAST.forEach(r=>{r.g="bf";R[r.id]=r});LYD.forEach(r=>{r.g="ly";R[r.id]=r});DIN.forEach(r=>{r.g="din";R[r.id]=r});SIDES.forEach(r=>{r.g="sd";R[r.id]=r});
 const FILTERS=[["all","All"],["shrimp","Shrimp"],["chicken","Chicken"],["fish","Fish"],["shortcut","Aldi shortcuts"],["weekend","Weekend"]];
 
 /* ---------- state ---------- */
-const DEF={lunch:"teriyaki",bf:["bites"],din:["fajitas","garlic-shrimp","honey-salmon"],ly:["salmon-salad","shrimp-zuc","chicken-wraps","protein-plate"]};
+const DEF={lunch:"teriyaki",bf:["bites"],din:["fajitas","garlic-shrimp","honey-salmon"],ly:["salmon-salad","shrimp-zuc","chicken-wraps","protein-plate"],sd:[]};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let plan=clone(DEF),checks={},extras=[],mode="connecting",db=null,planHeard=false,filter="all";
 const LS="airfryer-plan-v1";
@@ -571,7 +590,7 @@ const LS="airfryer-plan-v1";
 function clean(d){
   d=d&&typeof d==="object"?d:{};
   const ok=(a,g)=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x==="string"&&R[x]&&R[x].g===g))].slice(0,24):[];
-  return {lunch:(typeof d.lunch==="string"&&R[d.lunch]&&R[d.lunch].g==="lunch")?d.lunch:DEF.lunch,bf:ok(d.bf,"bf"),din:ok(d.din,"din"),ly:ok(d.ly,"ly")};
+  return {lunch:(typeof d.lunch==="string"&&R[d.lunch]&&R[d.lunch].g==="lunch")?d.lunch:DEF.lunch,bf:ok(d.bf,"bf"),din:ok(d.din,"din"),ly:ok(d.ly,"ly"),sd:ok(d.sd,"sd")};
 }
 function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||"null");if(d){plan=clean(d.plan);checks=d.checks&&typeof d.checks==="object"?d.checks:{};extras=Array.isArray(d.extras)?d.extras.filter(x=>x&&typeof x.name==="string"):[]}}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({plan,checks,extras}))}catch(e){}}
@@ -586,8 +605,8 @@ function setMode(m){
 function note(t,ms){$("listnote").textContent=t;clearTimeout(note.t);note.t=setTimeout(()=>{$("listnote").textContent=""},ms||5000)}
 
 /* ---------- week links (for a plain static copy of the page) ---------- */
-const enc=p=>[p.lunch,p.bf.join(","),p.din.join(","),p.ly.join(",")].join("~");
-function dec(s){const [l,b,d,y]=String(s).split("~");const sp=x=>x?x.split(","):[];return clean({lunch:l,bf:sp(b),din:sp(d),ly:sp(y)})}
+const enc=p=>[p.lunch,p.bf.join(","),p.din.join(","),p.ly.join(","),p.sd.join(",")].join("~");
+function dec(s){const [l,b,d,y,z]=String(s).split("~");const sp=x=>x?x.split(","):[];return clean({lunch:l,bf:sp(b),din:sp(d),ly:sp(y),sd:sp(z)})}
 function weekURL(){return location.origin+location.pathname+"?w="+enc(plan)}
 function fail(e){if(e&&e.code==="invalid_argument"){setMode("readonly")}else{note("That change didn't save. Check your connection and try again.")}}
 
@@ -669,6 +688,7 @@ function card(r){
   <p>${r.blurb}</p>
   ${r.tip?`<p class="tip"><b>Tip:</b> ${r.tip}</p>`:""}
   ${r.n2?`<p class="tip"><b>Night 2:</b> ${r.n2}</p>`:""}
+  ${r.side?`<p class="tip"><b>Side:</b> <a href="#r-${r.side}">${R[r.side].n}</a> goes well with this.</p>`:""}
   ${r.left?`<p class="tip"><b>+ a lunch:</b> the thighs here include 2 extra for Lydia's leftover chicken wraps.</p>`:""}
   <details class="how"><summary>Ingredients & steps</summary>
   <ul class="ing">${r.ing.map(ingLine).join("")}${r.p&&r.p.length?`<li class="pant">Pantry: ${r.p.map(k=>P[k].toLowerCase()).join(", ")}</li>`:""}</ul>
@@ -678,6 +698,7 @@ function card(r){
 }
 function renderCards(){
   $("din-cards").innerHTML=DIN.map(card).join("");
+  $("side-cards").innerHTML=SIDES.map(card).join("");
   $("ly-cards").innerHTML=LYD.map(card).join("");
   $("bf-cards").innerHTML=BFAST.map(card).join("");
   $("colin-cards").innerHTML=LUNCH.map(card).join("");
@@ -709,7 +730,8 @@ function renderBoard(){
   $("lane-din").innerHTML=`<div class="lanehead"><h3>Dinners for two</h3><span class="sub">${dl.length} picked · ${dl.length*2} nights · 3 covers the week</span></div>
   ${dl.length?`<ul class="drows">${dl.map(r=>`<li><span class="dn"><a href="#r-${r.id}">${r.n}</a><span class="meta">${r.kind} · ${r.act} min active · ${r.tot} total · 2 nights${r.fresh?" (cook each night)":""}${r.left?" · + a lunch":""}</span></span><button class="x" type="button" data-tog="din" data-id="${r.id}" aria-label="Remove ${r.n}">×</button></li>`).join("")}</ul>`:`<p class="empty">No dinners yet. Pick 3 or browse the menu below.</p>`}
   <div class="row"><button class="btn" type="button" id="pick3">Pick 3 for me</button>
-  <label><span class="vh">Add a dinner</span><select id="dinadd"><option value="">Add a dinner…</option>${DIN.filter(r=>!plan.din.includes(r.id)).map(r=>`<option value="${r.id}">${r.n}</option>`).join("")}</select></label></div>`;
+  <label><span class="vh">Add a dinner</span><select id="dinadd"><option value="">Add a dinner…</option>${DIN.filter(r=>!plan.din.includes(r.id)).map(r=>`<option value="${r.id}">${r.n}</option>`).join("")}</select></label></div>
+  <div class="sides"><span class="sub">Sides</span>${chips(SIDES,"sd")}</div>`;
 
   $("lane-bf").innerHTML=`<div class="lanehead"><h3>Lydia · egg breakfasts</h3><span class="sub">One batch covers a week; pick two to stock the freezer</span></div>${chips(BFAST,"bf")}`;
   $("lane-ly").innerHTML=`<div class="lanehead"><h3>Lydia · fresh lunches</h3><span class="sub">${plan.ly.length} picked · one serving each</span></div>${chips(LYD,"ly")}`;
@@ -739,7 +761,7 @@ function renderSunday(){
 
 /* ---------- render: list ---------- */
 function buildList(){
-  const ids=[plan.lunch,...plan.bf,...plan.din,...plan.ly],need={},pant=new Set();
+  const ids=[plan.lunch,...plan.bf,...plan.din,...plan.ly,...plan.sd],need={},pant=new Set();
   for(const id of ids){const r=R[id];if(!r)continue;
     for(const [k,q] of r.ing){if(!need[k])need[k]={q:0,f:[]};need[k].q+=q;if(!need[k].f.includes(r.s))need[k].f.push(r.s)}
     (r.p||[]).forEach(k=>pant.add(k));

@@ -43,6 +43,9 @@ breaks them.
   `fresh: true`: the list buys two nights' worth, but they're cooked fresh
   each night. Dinners marked `left: true` include 2 extra thighs for one of
   Lydia's lunches.
+- **Sides (`SIDES`):** optional fresh sides, sized for two nights for two,
+  picked from a row under the dinners on the board. A dinner can point to
+  one with `side: "<side id>"`, which adds a link on its card.
 
 ## How the page works
 
@@ -52,7 +55,7 @@ The script near the end of the file runs in this order:
   `key: [name, section, unit, packSize?, packLabel?]`. Each section must be
   one of `SECS`. `P` holds pantry staples (`key: name`), which show under
   "Pantry check" instead of being bought every week.
-- `LUNCH`, `BFAST`, `LYD` and `DIN` are the recipes. Shared fields: `id`, `s`
+- `LUNCH`, `BFAST`, `LYD`, `DIN` and `SIDES` are the recipes. Shared fields: `id`, `s`
   (short name), `n` (full name), `kind`, `act` and `tot` (minutes active and
   total), `serves`, `af` (the cooking tag), `blurb`, optional `tip`, `ing`,
   `p` and `steps`.
@@ -61,17 +64,19 @@ The script near the end of the file runs in this order:
     if any, is shown on the card in place of the quantity.
   - `p` lists pantry staple keys.
   - Lunches add `rot`, `pro` and `rice`. Dinners add `cat` (filter tags:
-    shrimp, chicken, fish, shortcut, weekend), `n2`, and optional `fresh` and
-    `left`.
+    shrimp, chicken, fish, shortcut, weekend), `n2`, and optional `fresh`,
+    `left` and `side`. Sides add `n2`.
 - **Every `ing` key must exist in `I`, and every `p` key in `P`,** or the
   page stops rendering. The shopping list adds up `ing` quantities across the
   week's picks by catalog key.
-- The week's plan is `{lunch, bf[], din[], ly[]}`, holding recipe ids. `DEF`
+- The week's plan is `{lunch, bf[], din[], ly[], sd[]}`, holding recipe ids. `DEF`
   is the default week, and `clean()` drops ids it doesn't recognize.
 
 **Don't rename or delete a recipe `id` without a reason.** Saved plans and
-shared week links (`?w=lunch~bf,..~din,..~ly,..`) store ids, and a renamed
+shared week links (`?w=lunch~bf,..~din,..~ly,..~sd,..`) store ids, and a renamed
 one quietly drops out of someone's week. Adding recipes is always safe.
+Links made before sides existed have four parts; they still load, with no
+sides picked.
 
 **Storage.** In a normal browser, the plan, the checkmarks and added items
 save to `localStorage` (key `airfryer-plan-v1`), separately on each device.

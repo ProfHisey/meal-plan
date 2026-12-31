@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Air fryer meal plan</title>
-<meta name="claude:search" content="A weekly meal planner for an air fryer kitchen. Pick a Sunday batch of freezer lunches, make-ahead egg breakfasts, fresh single-serving lunches and easy dinners for two, and a grocery checklist grouped by store aisle builds itself. Recipe cards show air fryer temperatures and times. Also: meal prep plan, weekly menu, shopping list.">
+<meta name="claude:search" content="A weekly meal planner for an air fryer kitchen. Pick a Sunday batch of freezer lunches, make-ahead egg breakfasts, three-serving lunches and easy dinners for two, and a grocery checklist grouped by store aisle builds itself. Recipe cards show air fryer temperatures and times. Also: meal prep plan, weekly menu, shopping list.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -188,7 +188,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
 <section id="dinners" class="sec">
   <div class="wrap">
     <h2>Dinners for two</h2>
-    <p class="intro">Eighteen dinners, and every one makes two nights for two. Cook Monday, eat Monday and Tuesday; cook Wednesday, eat Wednesday and Thursday. Three picks cover the week. Each card says how to reheat night two. The Aldi shortcuts are the exception: the list buys two nights' worth, but you cook them fresh each night, since reheating battered fish or taquitos takes as long as cooking them. Cards marked "+ a lunch" also leave enough for one of Lydia's lunches.</p>
+    <p class="intro">Eighteen dinners, and every one makes two nights for two. Cook Monday, eat Monday and Tuesday; cook Wednesday, eat Wednesday and Thursday. Three picks cover the week. Each card says how to reheat night two. The Aldi shortcuts are the exception: the list buys two nights' worth, but you cook them fresh each night, since reheating battered fish or taquitos takes as long as cooking them.</p>
     <div class="chips filters" id="filters" role="group" aria-label="Filter dinners"></div>
     <div class="cards" id="din-cards"></div>
     <div class="subsec">
@@ -202,7 +202,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
 <section id="lydia-lunch" class="sec alt">
   <div class="wrap">
     <h2>Lydia's lunches</h2>
-    <p class="intro">One serving, no starch, about 15 minutes in the small 2.5 qt dish. Pick several for the week; the list buys one serving of each.</p>
+    <p class="intro">One batch, three servings, no starch. Cook once in the 6 qt dish, eat one, and refrigerate two for the next two days. Two picks cover the week. Each card says how to handle days 2 and 3.</p>
     <div class="cards" id="ly-cards"></div>
   </div>
 </section>
@@ -441,39 +441,47 @@ ing:[["eggs",12],["spinach",1,"5 oz, chopped"],["tomatoes",1,"halved"],["feta",1
 steps:["Grease a 9×13 pan and spread in the chopped spinach, halved tomatoes, green onions and feta.","Whisk 12 eggs, ½ cup milk, 1 tsp salt and some pepper, and pour it over.","Bake at 350°F for 25–30 minutes, until the center is set. Cool 10 minutes and cut into 8 squares.","Keep 4 days' worth in the fridge and freeze the rest, up to 2 months. Reheat 45–60 seconds, or eat cold."]}
 ];
 const LYD=[
-{id:"salmon-salad",s:"Salmon & salad",n:"Salmon over a salad kit",kind:"Fish",act:3,tot:15,serves:"1 serving",pro:"≈ 30 g protein",af:"390°F · 12–14 min from frozen",
-blurb:"A frozen salmon portion goes straight into the small dish. Half a salad kit today, half tomorrow.",
-ing:[["salmon",1],["saladkit",0.5]],p:["oil","salt"],
-steps:["Rinse the ice glaze off a frozen salmon portion and pat dry. Rub with oil, salt and pepper (skip this if it's pre-seasoned).","Air fry skin-side down in the 2.5 qt dish at 390°F for 12–14 minutes, until it flakes and reads 145°F.","Serve over half the salad kit and save the rest for tomorrow."]},
-{id:"shrimp-zuc",s:"Shrimp & zucchini",n:"Lemon-garlic shrimp & zucchini",kind:"Shrimp",act:5,tot:20,serves:"1 serving",pro:"≈ 35 g protein",af:"400°F · 6 + 6 min",
+{id:"salmon-salad",s:"Salmon & salad",n:"Salmon over a salad kit",kind:"Fish",act:5,tot:20,serves:"3 servings",pro:"≈ 30 g protein each",af:"390°F · 13–15 min from frozen",
+blurb:"Three frozen salmon portions cook together in the big dish. Eat one hot and have the other two cold over salad.",
+ing:[["salmon",3],["saladkit",1.5]],p:["oil","salt"],
+steps:["Rinse the ice glaze off 3 frozen salmon portions and pat dry. Rub with oil, salt and pepper (skip this if they're pre-seasoned).","Air fry skin-side down in one layer in the 6 qt dish at 390°F for 13–15 minutes, until the salmon flakes and reads 145°F.","Serve one portion over half a salad kit. Refrigerate the other two."],
+keep:"Eat the salmon cold, flaked over half a salad kit. Dress each salad right before eating."},
+{id:"shrimp-zuc",s:"Shrimp & zucchini",n:"Lemon-garlic shrimp & zucchini",kind:"Shrimp",act:10,tot:30,serves:"3 servings",pro:"≈ 35 g protein each",af:"400°F · 8 + 6–8 min",
 blurb:"The zucchini gets a head start, then the shrimp joins it. Lemon goes on at the end.",
-ing:[["shrimp",0.375],["zucchini",1],["lemons",0.5]],p:["oil","garlicp","salt","flakes"],
-steps:["Thaw 6 oz frozen shrimp in a colander under cold running water, 5–10 minutes. Pat dry.","Toss the zucchini half-moons with oil and salt. Air fry in the 2.5 qt dish at 400°F for 6 minutes.","Add the shrimp tossed with oil, garlic powder and chili flakes. Cook 6 minutes more, shaking once, until pink and curled.","Squeeze lemon over."]},
-{id:"sausage-peppers",s:"Sausage & peppers",n:"Chicken sausage, peppers & onions",kind:"Chicken",act:3,tot:15,serves:"1 serving",pro:"≈ 28 g protein",af:"390°F · 10–12 min",
+ing:[["shrimp",1.125,"18 oz"],["zucchini",3],["lemons",1.5]],p:["oil","garlicp","salt","flakes"],
+steps:["Thaw 18 oz frozen shrimp in a colander under cold running water, 5–10 minutes. Pat dry.","Slice 3 zucchini into half-moons and toss with oil and salt. Air fry in the 6 qt dish at 400°F for 8 minutes, shaking once.","Add the shrimp tossed with oil, garlic powder and chili flakes. Cook 6–8 minutes more, shaking once, until pink and curled.","Squeeze lemon over one serving and refrigerate the other two."],
+keep:"Recrisp at 375°F for 3–4 minutes, just until hot, so the shrimp don't toughen. Squeeze on fresh lemon."},
+{id:"sausage-peppers",s:"Sausage & peppers",n:"Chicken sausage, peppers & onions",kind:"Chicken",act:5,tot:25,serves:"3 servings",pro:"≈ 28 g protein each",af:"390°F · 14–16 min",
 blurb:"Precooked chicken sausage and frozen pepper strips. The only thing to slice is the sausage.",
 tip:"Check the label: some chicken sausages come in pork casings.",
-ing:[["csausage",2],["fzpeppers",0.5,"1½ cups"]],p:["oil","mustard"],
-steps:["Slice 2 chicken sausages into coins.","Toss with 1½ cups frozen pepper and onion strips and a little oil.","Air fry in the 2.5 qt dish at 390°F for 10–12 minutes, shaking once.","Serve with mustard or hot sauce, plus greens if you want more volume."]},
-{id:"chicken-wraps",s:"Leftover chicken wraps",n:"Leftover chicken lettuce wraps",kind:"Leftovers",act:5,tot:10,serves:"1 serving",pro:"≈ 35 g protein",af:"Recrisp · 375°F · 5–6 min",
-blurb:"Cook 2 extra thighs at dinner and tomorrow's lunch is 10 minutes away.",
-ing:[["lettuce",0.5,"a few leaves"],["carrots",0.5,"a handful"],["cukes",0.5,"½"],["sweetchili",0.25,"2 Tbsp"]],p:["sriracha"],
-steps:["Recrisp 1–2 leftover thighs at 375°F for 5–6 minutes, then slice.","Pile into butter lettuce leaves with shredded carrots and sliced cucumber.","Drizzle with sweet chili sauce, or mix a little mayo with sriracha."]},
-{id:"salmon-burger",s:"Salmon burger plate",n:"Salmon burger & dill yogurt slaw",kind:"Fish",act:3,tot:15,serves:"1 serving",pro:"≈ 22 g protein",af:"375°F · 12–14 min",
-blurb:"A frozen salmon burger, no bun, over crunchy slaw with a lemony yogurt sauce.",
-ing:[["sburgers",1],["slaw",0.5,"a couple of handfuls"],["yogurt",0.1,"¼ cup"],["lemons",0.5]],p:["dill","salt"],
-steps:["Air fry a frozen salmon burger in the 2.5 qt dish at 375°F for 12–14 minutes, flipping halfway.","Stir ¼ cup Greek yogurt with lemon juice, dill, salt and pepper.","Serve over slaw mix with the yogurt sauce."]},
-{id:"protein-plate",s:"Egg & hummus plate",n:"Egg & hummus protein plate",kind:"No cook",act:5,tot:5,serves:"1 serving",pro:"≈ 25 g protein",af:"No cook",
-blurb:"A no-cook snack-plate lunch: eggs, hummus, crunchy vegetables and cheese.",
-ing:[["eggs",2,"2, hard-boiled"],["hummus",0.5,"a scoop"],["cukes",0.5,"½"],["tomatoes",0.5,"a handful"],["snack",0.5,"a handful"],["feta",0.5,"a spoonful"]],p:[],
-steps:["Halve 2 hard-boiled eggs and sprinkle with everything bagel seasoning, or salt and pepper. To make a few ahead, air fry them at 270°F for 15 minutes, then put them in an ice bath. Or buy them pre-peeled.","Add a scoop of hummus, cucumber, cherry tomatoes and snap peas.","Finish with feta or a cheese stick, and fruit on the side."]},
-{id:"bangbang-wraps",s:"Bang bang shrimp wraps",n:"Bang bang shrimp lettuce wraps",kind:"Shrimp",act:5,tot:20,serves:"1 serving",pro:"≈ 35 g protein",af:"400°F · 7–8 min",
+ing:[["csausage",6],["fzpeppers",1.5,"4½ cups"]],p:["oil","mustard"],
+steps:["Slice 6 chicken sausages into coins.","Toss with 4½ cups frozen pepper and onion strips and a little oil.","Air fry in the 6 qt dish at 390°F for 14–16 minutes, shaking every 5, until the sausage is hot and the peppers brown at the edges.","Serve one portion with mustard or hot sauce, plus greens if you want more volume. Refrigerate the other two."],
+keep:"Recrisp at 375°F for 4–5 minutes, or microwave for 1½–2 minutes."},
+{id:"chicken-wraps",s:"Chicken wraps",n:"Chicken lettuce wraps",kind:"Chicken thighs",act:10,tot:30,serves:"3 servings",pro:"≈ 35 g protein each",af:"400°F · 15–18 min",
+blurb:"One round of chicken thighs makes three lunches. Slice, pile into lettuce and drizzle with sauce.",
+ing:[["thighs",1.25],["lettuce",1,"1 head"],["carrots",1,"3 handfuls"],["cukes",1.5],["sweetchili",0.5,"6 Tbsp"]],p:["oil","salt","garlicp","sriracha"],
+steps:["Rub the thighs with oil, salt, pepper and garlic powder.","Air fry in one layer in the 6 qt dish at 400°F for 15–18 minutes, flipping halfway, to 175°F. Slice.","Pile a third of the chicken into lettuce leaves with shredded carrots and sliced cucumber. Refrigerate the rest of the chicken.","Drizzle with 2 Tbsp sweet chili sauce, or mix a little mayo with sriracha."],
+keep:"Recrisp the chicken at 375°F for 4–5 minutes, or eat it cold. Build the wraps fresh."},
+{id:"salmon-burger",s:"Salmon burger plate",n:"Salmon burger & dill yogurt slaw",kind:"Fish",act:5,tot:20,serves:"3 servings",pro:"≈ 22 g protein each",af:"375°F · 12–14 min",
+blurb:"Frozen salmon burgers, no bun, over crunchy slaw with a lemony yogurt sauce.",
+ing:[["sburgers",3],["slaw",1],["yogurt",0.2,"¾ cup"],["lemons",1.5]],p:["dill","salt"],
+steps:["Air fry 3 frozen salmon burgers in one layer in the 6 qt dish at 375°F for 12–14 minutes, flipping halfway, until they read 145°F.","Stir ¾ cup Greek yogurt with lemon juice, dill, salt and pepper.","Serve one burger over a third of the slaw mix with a third of the sauce. Refrigerate the rest separately."],
+keep:"Recrisp a burger at 350°F for 4–5 minutes. Stir the sauce and add it right before eating so the slaw stays crunchy."},
+{id:"protein-plate",s:"Egg & hummus plate",n:"Egg & hummus protein plate",kind:"Snack plate",act:10,tot:25,serves:"3 servings",pro:"≈ 25 g protein each",af:"270°F · 15 min, eggs only",
+blurb:"A cold snack-plate lunch: eggs, hummus, crunchy vegetables and cheese.",
+ing:[["eggs",6,"6, hard-boiled"],["hummus",1],["cukes",1.5],["tomatoes",1],["snack",1],["feta",1,"a few spoonfuls"]],p:["salt"],
+steps:["Air fry 6 eggs at 270°F for 15 minutes, then put them in an ice bath. Or buy them pre-peeled.","For each plate, halve 2 eggs and sprinkle with salt and pepper, or everything bagel seasoning if you have it.","Add a scoop of hummus, cucumber, cherry tomatoes and snap peas.","Finish with feta or a cheese stick, and fruit on the side."],
+keep:"Keep the eggs whole and the cucumber unsliced until you eat."},
+{id:"bangbang-wraps",s:"Bang bang shrimp wraps",n:"Bang bang shrimp lettuce wraps",kind:"Shrimp",act:10,tot:30,serves:"3 servings",pro:"≈ 35 g protein each",af:"400°F · 8–10 min",
 blurb:"Crispy shrimp in a sweet-hot mayo sauce, scooped into lettuce cups.",
-ing:[["shrimp",0.375],["lettuce",0.5,"a few leaves"],["carrots",0.5,"a handful"],["sweetchili",0.25,"1 Tbsp"]],p:["cornstarch","mayo","sriracha","oil"],
-steps:["Thaw 6 oz shrimp under cold running water and pat very dry.","Toss with 1 tsp cornstarch, a little oil and salt. Air fry in the 2.5 qt dish at 400°F for 7–8 minutes, shaking once.","Toss with 1½ Tbsp mayo, 1 Tbsp sweet chili sauce and a squirt of sriracha.","Spoon into lettuce cups with shredded carrots."]},
-{id:"tuna-cups",s:"Tuna lettuce cups",n:"Tuna salad lettuce cups",kind:"No cook",act:5,tot:5,serves:"1 serving",pro:"≈ 27 g protein",af:"No cook",
+ing:[["shrimp",1.125,"18 oz"],["lettuce",1,"1 head"],["carrots",1,"3 handfuls"],["sweetchili",0.25,"3 Tbsp"]],p:["cornstarch","mayo","sriracha","oil","salt"],
+steps:["Thaw 18 oz shrimp under cold running water and pat very dry.","Toss with 1 Tbsp cornstarch, a little oil and salt. Air fry in one layer in the 6 qt dish at 400°F for 8–10 minutes, shaking once, until pink and curled.","Stir together 4½ Tbsp mayo, 3 Tbsp sweet chili sauce and a few squirts of sriracha.","Toss a third of the shrimp with a third of the sauce and spoon into lettuce cups with shredded carrots. Refrigerate the rest of the shrimp and sauce separately."],
+keep:"Recrisp the plain shrimp at 375°F for 3–4 minutes, then toss with sauce and fill fresh lettuce cups."},
+{id:"tuna-cups",s:"Tuna lettuce cups",n:"Tuna salad lettuce cups",kind:"No cook",act:10,tot:10,serves:"3 servings",pro:"≈ 27 g protein each",af:"No cook",
 blurb:"Greek yogurt does most of the work that mayo usually does.",
-ing:[["tuna",1],["yogurt",0.1,"2 Tbsp"],["lettuce",0.5,"a few leaves"],["cukes",0.5,"½"]],p:["mayo","mustard","salt"],
-steps:["Mix a drained can of tuna with 2 Tbsp Greek yogurt, 1 Tbsp mayo, a little mustard, lemon if you have one, salt and pepper.","Stir in chopped cucumber.","Spoon into lettuce leaves."]}
+ing:[["tuna",3],["yogurt",0.1,"6 Tbsp"],["lettuce",1,"1 head"],["cukes",1.5]],p:["mayo","mustard","salt"],
+steps:["Mix 3 drained cans of tuna with 6 Tbsp Greek yogurt, 3 Tbsp mayo, a little mustard, lemon if you have one, salt and pepper.","Spoon a third into lettuce leaves with chopped cucumber. Refrigerate the rest of the tuna salad."],
+keep:"Stir the tuna salad, then add fresh cucumber and lettuce so nothing gets watery."}
 ];
 const DIN=[
 {id:"garlic-shrimp",cat:["shrimp"],kind:"Shrimp",s:"Garlic shrimp & broccoli",n:"Garlic butter shrimp & broccoli",act:15,tot:45,serves:"2 nights for 2",af:"400°F · 8 + 6–8 min, 2 rounds",
@@ -502,25 +510,25 @@ tip:"Cook 2 extra cups of rice on an earlier rice night. Cold rice fries best.",
 ing:[["shrimp",2],["jasmine",2,"6 cups cooked, cold"],["eggs",6],["fzpc",1,"3 cups"],["scallions",1]],p:["oil","soy","sesame","garlic"],
 steps:["Air fry the thawed shrimp with oil and salt in two rounds at 400°F for 6–8 minutes each.","Fry the rice in two skillet batches, since a crowded pan steams. For each batch, scramble 3 eggs in oil over high heat and push them aside, then add half the peas and carrots and 1 tsp minced garlic and cook 2 minutes.","Add half the cold rice, press it flat, and let it crisp for 2 minutes. Stir and repeat.","Stir in half the shrimp, 2–3 Tbsp soy sauce, 1 tsp sesame oil and green onions. Repeat for the second batch and refrigerate it."],
 n2:"Microwave covered for 2–3 minutes, or crisp it in a skillet. Fried rice is often better on day two."},
-{id:"honey-garlic",side:"pickled-salad",cat:["chicken"],kind:"Chicken thighs",left:true,s:"Honey-garlic chicken",n:"Honey-garlic chicken thighs",act:15,tot:50,serves:"2 nights for 2 + a lunch",af:"400°F · 15–18 min, 2 rounds",
+{id:"honey-garlic",side:"pickled-salad",cat:["chicken"],kind:"Chicken thighs",s:"Honey-garlic chicken",n:"Honey-garlic chicken thighs",act:15,tot:50,serves:"2 nights for 2",af:"400°F · 15–18 min, 2 rounds",
 blurb:"A sticky glaze made in the microwave and brushed on for the last 2 minutes, with rice and green beans on the side.",
-ing:[["thighs",4],["jasmine",2],["fzbeans",2]],p:["honey","soy","garlic","cornstarch","oil","salt"],
+ing:[["thighs",3.5],["jasmine",2],["fzbeans",2]],p:["honey","soy","garlic","cornstarch","oil","salt"],
 steps:["Start 2 cups rice.","Season the thighs with oil, salt and pepper. Air fry in two rounds at 400°F for 15–18 minutes each, flipping halfway, to 175°F.","Meanwhile, microwave 6 Tbsp honey, 6 Tbsp soy sauce, 4 tsp minced garlic and 2 tsp cornstarch for 1½–2 minutes, stirring every 30 seconds, until glossy.","Brush the glaze on for the last 2 minutes of each round.","Steam the green beans in the microwave per the bag and serve everything over rice. Refrigerate the second half in the glass dish."],
 n2:"Recrisp the thighs at 375°F for 5–6 minutes. Microwave the rice and beans."},
-{id:"fajitas",cat:["chicken"],kind:"Chicken thighs",left:true,s:"Chicken fajitas",n:"Air fryer chicken fajitas",act:15,tot:45,serves:"2 nights for 2 + a lunch",af:"400°F · 15–18 min, 2 rounds",
+{id:"fajitas",cat:["chicken"],kind:"Chicken thighs",s:"Chicken fajitas",n:"Air fryer chicken fajitas",act:15,tot:45,serves:"2 nights for 2",af:"400°F · 15–18 min, 2 rounds",
 blurb:"Sliced thighs and frozen pepper strips in one dish, plus extra onion. Fajita filling reheats better than almost anything.",
-ing:[["thighs",3],["fzpeppers",2],["onion",2,"2, sliced"],["tacoseas",2],["smalltort",2],["limes",2],["salsa",1],["mexcheese",1,"for topping"],["yogurt",0.25,"for topping"]],p:["oil"],
+ing:[["thighs",2.5],["fzpeppers",2],["onion",2,"2, sliced"],["tacoseas",2],["smalltort",2],["limes",2],["salsa",1],["mexcheese",1,"for topping"],["yogurt",0.25,"for topping"]],p:["oil"],
 steps:["Slice the thighs into strips. Toss with the frozen pepper and onion strips, the sliced onions, 2 Tbsp oil and both packets of taco seasoning.","Air fry in two rounds at 400°F for 15–18 minutes each, shaking every 5, until the chicken reaches 165°F and the peppers char at the edges.","Squeeze lime over. Serve in warm tortillas with salsa, cheese and Greek yogurt, and refrigerate the second round."],
 n2:"Recrisp at 375°F for 5 minutes, or microwave for 2. Warm fresh tortillas."},
-{id:"shawarma-plates",cat:["chicken"],kind:"Chicken thighs",left:true,s:"Shawarma plates",n:"Chicken shawarma plates",act:20,tot:55,serves:"2 nights for 2 + a lunch",af:"400°F · 15–18 min, 2 rounds",
+{id:"shawarma-plates",cat:["chicken"],kind:"Chicken thighs",s:"Shawarma plates",n:"Chicken shawarma plates",act:20,tot:55,serves:"2 nights for 2",af:"400°F · 15–18 min, 2 rounds",
 blurb:"Pick up pita and garlic sauce at Devon Market after the gym. Night two can be plates again or a big shawarma salad.",
-ing:[["thighs",4],["shawarma",1,"¼ cup"],["yogurt",0.5,"½ cup"],["lemons",3],["pita",2],["cukes",2],["tomatoes",2],["hummus",1],["toum",1]],p:["oil","salt"],
+ing:[["thighs",3.5],["shawarma",1,"¼ cup"],["yogurt",0.5,"½ cup"],["lemons",3],["pita",2],["cukes",2],["tomatoes",2],["hummus",1],["toum",1]],p:["oil","salt"],
 steps:["Toss the thighs with ½ cup Greek yogurt, ¼ cup shawarma spice, the juice of 2 lemons, oil and salt. Give it 15 minutes, or marinate in the morning.","Air fry in two rounds at 400°F for 15–18 minutes each, flipping halfway, to 175°F.","Chop half the cucumbers and tomatoes with lemon, oil and salt. Keep the rest whole for night two.","Warm the pita in the air fryer at 350°F for 1–2 minutes.","Slice the chicken and serve with the salad, hummus and garlic sauce. Refrigerate the rest of the chicken."],
 n2:"Recrisp the sliced chicken at 375°F for 4–5 minutes and warm fresh pita. Chop a fresh salad, or pile everything on greens."},
-{id:"lemon-pepper",cat:["chicken"],kind:"Chicken thighs",left:true,s:"Lemon-pepper chicken & potatoes",n:"Lemon-pepper chicken & crispy potatoes",act:15,tot:50,serves:"2 nights for 2 + a lunch",af:"Oven 425°F · 40–45 min",
+{id:"lemon-pepper",cat:["chicken"],kind:"Chicken thighs",s:"Lemon-pepper chicken & potatoes",n:"Lemon-pepper chicken & crispy potatoes",act:15,tot:50,serves:"2 nights for 2",af:"Oven 425°F · 40–45 min",
 blurb:"For a double batch this one moves to the oven: potatoes go in first, then the chicken joins them on the sheet pans.",
 tip:"To use the air fryer instead, cook the potatoes 10 minutes at 400°F, then lay the thighs on top for 15–18 more, in two rounds.",
-ing:[["thighs",3],["potatoes",2],["lemonpep",1],["lemons",2],["saladkit",2]],p:["oil","salt"],
+ing:[["thighs",2.5],["potatoes",2],["lemonpep",1],["lemons",2],["saladkit",2]],p:["oil","salt"],
 steps:["Heat the oven to 425°F. Halve 2 lb baby potatoes, toss with oil and salt, and spread over two sheet pans. Roast 15 minutes.","Rub the thighs with oil and lemon pepper and nestle them among the potatoes. Roast 25–30 minutes more, until the chicken reaches 175°F and the potatoes are browned.","Squeeze lemon over and serve with a salad kit. Refrigerate the second pan's worth."],
 n2:"Recrisp the chicken and potatoes at 375°F for 6–8 minutes. Toss the second salad kit fresh."},
 {id:"pesto",cat:["chicken"],kind:"Chicken thighs",s:"Pesto chicken & veg",n:"Pesto chicken, tomatoes & zucchini",act:15,tot:40,serves:"2 nights for 2",af:"400°F · 8 + 8 min, 2 rounds",
@@ -528,9 +536,9 @@ blurb:"Chicken chunks and vegetables with jarred pesto, with bread for whoever w
 ing:[["thighs",3],["pesto",1],["tomatoes",2],["zucchini",2],["parm",0.5,"a big handful"],["bread",2,"1 per night"]],p:["oil","salt"],
 steps:["Cut the thighs into chunks and toss with ¼ cup pesto and salt. Toss the cherry tomatoes and zucchini half-moons with oil and salt.","Round one: air fry half the chicken at 400°F for 8 minutes, then add half the vegetables and cook 8 minutes more, shaking once, until the chicken reaches 175°F. Repeat for round two.","Toss with more pesto and parmesan. Serve with bread or over pasta, and refrigerate the second round."],
 n2:"Microwave for 2 minutes, or Recrisp at 375°F for 4–5 minutes. Add a fresh spoon of pesto."},
-{id:"gochujang",side:"pickled-salad",cat:["chicken"],kind:"Chicken thighs",left:true,s:"Gochujang chicken",n:"Crispy gochujang chicken",act:15,tot:45,serves:"2 nights for 2 + a lunch",af:"400°F · 12 + 3–4 min, 2 rounds",
+{id:"gochujang",side:"pickled-salad",cat:["chicken"],kind:"Chicken thighs",s:"Gochujang chicken",n:"Crispy gochujang chicken",act:15,tot:45,serves:"2 nights for 2",af:"400°F · 12 + 3–4 min, 2 rounds",
 blurb:"A sweet-spicy glaze with rice and quick sesame cucumbers. Gochujang comes from Target and keeps for months.",
-ing:[["thighs",3],["gochujang",0.5,"¼ cup"],["jasmine",2],["cukes",2],["scallions",1]],p:["honey","soy","sesame","vinegar","oil","salt"],
+ing:[["thighs",2.5],["gochujang",0.5,"¼ cup"],["jasmine",2],["cukes",2],["scallions",1]],p:["honey","soy","sesame","vinegar","oil","salt"],
 steps:["Start 2 cups rice.","Stir together ¼ cup gochujang, 2 Tbsp honey, 2 Tbsp soy sauce and 2 tsp sesame oil.","Air fry the thighs with oil and salt in two rounds at 400°F: 12 minutes, then brush on the glaze and cook 3–4 minutes more, to 175°F.","Toss one sliced cucumber with a splash of vinegar, salt and sesame oil. Keep the other for night two.","Serve over rice with sliced green onions, and refrigerate the second round."],
 n2:"Recrisp at 375°F for 5 minutes. Make fresh sesame cucumbers with the second cucumber."},
 {id:"honey-salmon",cat:["fish"],kind:"Fish",s:"Honey-mustard salmon",n:"Honey-mustard salmon, broccoli & rice",act:10,tot:45,serves:"2 nights for 2",af:"390°F · 13–14 min from frozen, 2 rounds",
@@ -582,7 +590,7 @@ LUNCH.forEach(r=>{r.g="lunch";R[r.id]=r});BFAST.forEach(r=>{r.g="bf";R[r.id]=r})
 const FILTERS=[["all","All"],["shrimp","Shrimp"],["chicken","Chicken"],["fish","Fish"],["shortcut","Aldi shortcuts"],["weekend","Weekend"]];
 
 /* ---------- state ---------- */
-const DEF={lunch:"teriyaki",bf:["bites"],din:["fajitas","garlic-shrimp","honey-salmon"],ly:["salmon-salad","shrimp-zuc","chicken-wraps","protein-plate"],sd:[]};
+const DEF={lunch:"teriyaki",bf:["bites"],din:["fajitas","garlic-shrimp","honey-salmon"],ly:["salmon-salad","chicken-wraps"],sd:[]};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let plan=clone(DEF),checks={},extras=[],mode="connecting",db=null,planHeard=false,filter="all";
 const LS="airfryer-plan-v1";
@@ -689,7 +697,7 @@ function card(r){
   ${r.tip?`<p class="tip"><b>Tip:</b> ${r.tip}</p>`:""}
   ${r.n2?`<p class="tip"><b>Night 2:</b> ${r.n2}</p>`:""}
   ${r.side?`<p class="tip"><b>Side:</b> <a href="#r-${r.side}">${R[r.side].n}</a> goes well with this.</p>`:""}
-  ${r.left?`<p class="tip"><b>+ a lunch:</b> the thighs here include 2 extra for Lydia's leftover chicken wraps.</p>`:""}
+  ${r.keep?`<p class="tip"><b>Days 2–3:</b> ${r.keep}</p>`:""}
   <details class="how"><summary>Ingredients & steps</summary>
   <ul class="ing">${r.ing.map(ingLine).join("")}${r.p&&r.p.length?`<li class="pant">Pantry: ${r.p.map(k=>P[k].toLowerCase()).join(", ")}</li>`:""}</ul>
   <ol class="steps">${r.steps.map(s=>`<li>${s}</li>`).join("")}</ol></details>
@@ -728,13 +736,13 @@ function renderBoard(){
 
   const dl=plan.din.map(id=>R[id]);
   $("lane-din").innerHTML=`<div class="lanehead"><h3>Dinners for two</h3><span class="sub">${dl.length} picked · ${dl.length*2} nights · 3 covers the week</span></div>
-  ${dl.length?`<ul class="drows">${dl.map(r=>`<li><span class="dn"><a href="#r-${r.id}">${r.n}</a><span class="meta">${r.kind} · ${r.act} min active · ${r.tot} total · 2 nights${r.fresh?" (cook each night)":""}${r.left?" · + a lunch":""}</span></span><button class="x" type="button" data-tog="din" data-id="${r.id}" aria-label="Remove ${r.n}">×</button></li>`).join("")}</ul>`:`<p class="empty">No dinners yet. Pick 3 or browse the menu below.</p>`}
+  ${dl.length?`<ul class="drows">${dl.map(r=>`<li><span class="dn"><a href="#r-${r.id}">${r.n}</a><span class="meta">${r.kind} · ${r.act} min active · ${r.tot} total · 2 nights${r.fresh?" (cook each night)":""}</span></span><button class="x" type="button" data-tog="din" data-id="${r.id}" aria-label="Remove ${r.n}">×</button></li>`).join("")}</ul>`:`<p class="empty">No dinners yet. Pick 3 or browse the menu below.</p>`}
   <div class="row"><button class="btn" type="button" id="pick3">Pick 3 for me</button>
   <label><span class="vh">Add a dinner</span><select id="dinadd"><option value="">Add a dinner…</option>${DIN.filter(r=>!plan.din.includes(r.id)).map(r=>`<option value="${r.id}">${r.n}</option>`).join("")}</select></label></div>
   <div class="sides"><span class="sub">Sides</span>${chips(SIDES,"sd")}</div>`;
 
   $("lane-bf").innerHTML=`<div class="lanehead"><h3>Lydia · egg breakfasts</h3><span class="sub">One batch covers a week; pick two to stock the freezer</span></div>${chips(BFAST,"bf")}`;
-  $("lane-ly").innerHTML=`<div class="lanehead"><h3>Lydia · fresh lunches</h3><span class="sub">${plan.ly.length} picked · one serving each</span></div>${chips(LYD,"ly")}`;
+  $("lane-ly").innerHTML=`<div class="lanehead"><h3>Lydia · lunches</h3><span class="sub">${plan.ly.length} picked · 3 servings each · 2 covers the week</span></div>${chips(LYD,"ly")}`;
   if(mode==="readonly")document.querySelectorAll(".board button,.board select").forEach(b=>b.disabled=true);
 }
 

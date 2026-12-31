@@ -36,13 +36,13 @@ breaks them.
   a six-week rotation (`rot` 1–6).
 - **Lydia's breakfast (`BFAST`):** eggs, batch-made in the oven or on the
   stove a week or more at a time, and freezer-friendly. No hard-boiled eggs.
-- **Lydia's lunch (`LYD`):** one serving, cooked fresh at home, usually no
-  starch. Variety is welcome.
+- **Lydia's lunch (`LYD`):** one batch of 3 servings, cooked at home and eaten
+  over 3 days, usually no starch. Two picks cover the week. Every lunch has a
+  `keep` note on days 2 and 3. Variety is welcome.
 - **Dinners (`DIN`):** for two, and each one makes two nights. Every dinner
   has an `n2` note on reheating night two. Frozen shortcuts are marked
   `fresh: true`: the list buys two nights' worth, but they're cooked fresh
-  each night. Dinners marked `left: true` include 2 extra thighs for one of
-  Lydia's lunches.
+  each night.
 - **Sides (`SIDES`):** optional fresh sides, sized for two nights for two,
   picked from a row under the dinners on the board. A dinner can point to
   one with `side: "<side id>"`, which adds a link on its card.
@@ -64,8 +64,8 @@ The script near the end of the file runs in this order:
     if any, is shown on the card in place of the quantity.
   - `p` lists pantry staple keys.
   - Lunches add `rot`, `pro` and `rice`. Dinners add `cat` (filter tags:
-    shrimp, chicken, fish, shortcut, weekend), `n2`, and optional `fresh`,
-    `left` and `side`. Sides add `n2`.
+    shrimp, chicken, fish, shortcut, weekend), `n2`, and optional `fresh`
+    and `side`. Sides add `n2`. Lydia's lunches add `keep`.
 - **Every `ing` key must exist in `I`, and every `p` key in `P`,** or the
   page stops rendering. The shopping list adds up `ing` quantities across the
   week's picks by catalog key.

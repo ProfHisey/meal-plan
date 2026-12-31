@@ -1,8 +1,9 @@
 # Meal plan page
 
 A one-page weekly meal planner for Colin and Lydia, served by GitHub Pages at
-https://profhisey.github.io/meal-plan/ from `main`. Everything lives in
-`index.html`: inline CSS, inline JavaScript, no build step. Pages rebuilds
+https://profhisey.github.io/meal-plan/ from `main`. The planner lives in
+`index.html`: inline CSS, inline JavaScript, no build step. The recipe book is
+`recipes.html`, and its recipes are in `recipes.js`. Pages rebuilds
 about a minute after a push.
 
 Colin and Lydia both push to `main`. Pull before you start, and keep each
@@ -13,8 +14,9 @@ addresses or other personal details, here or in the page.
 
 ## Food rules
 
-These come from the household. Don't add or change a recipe in a way that
-breaks them.
+These come from the household. Don't add or change a planner recipe in a way
+that breaks them. The recipe book (`recipes.js`) is exempt: it holds favorites of
+all kinds. Flag those that break a rule with `flags`.
 
 - **Never:** mushrooms, olives, tofu.
 - **No red meat for Lydia** (beef, pork, lamb). Chicken sausage is fine, but
@@ -69,14 +71,15 @@ The script near the end of the file runs in this order:
 - **Every `ing` key must exist in `I`, and every `p` key in `P`,** or the
   page stops rendering. The shopping list adds up `ing` quantities across the
   week's picks by catalog key.
-- The week's plan is `{lunch, bf[], din[], ly[], sd[]}`, holding recipe ids. `DEF`
+- The week's plan is `{lunch, bf[], din[], ly[], sd[], bk[]}`, holding recipe ids. `DEF`
   is the default week, and `clean()` drops ids it doesn't recognize.
 
 **Don't rename or delete a recipe `id` without a reason.** Saved plans and
-shared week links (`?w=lunch~bf,..~din,..~ly,..~sd,..`) store ids, and a renamed
+shared week links (`?w=lunch~bf,..~din,..~ly,..~sd,..~bk,..`) store ids, and a renamed
 one quietly drops out of someone's week. Adding recipes is always safe.
-Links made before sides existed have four parts; they still load, with no
-sides picked.
+Links made before sides existed have four parts, and links made
+before the recipe book have five; they still load, with nothing picked for the
+missing parts.
 
 **Storage.** In a normal browser, the plan, the checkmarks and added items
 save to `localStorage` (key `airfryer-plan-v1`), separately on each device.
@@ -90,6 +93,27 @@ very end. On GitHub Pages it falls back to local mode on its own.
 `light-dark()` so dark mode follows the phone's setting. The font is Archivo
 from Google Fonts. The page has to work at phone width (375 px) without
 sideways scrolling. Keep the `noindex, nofollow` robots meta tag.
+
+## The recipe book
+
+`recipes.html` shows the recipes in `recipes.js` by type, with search. "Add to
+this week" writes the recipe's id to `plan.bk` in the planner's `localStorage`
+key, so both pages must use the same key. If `recipes.js` is missing (as in the
+artifact copy), the planner hides the book and works as before. The two pages
+share a look, but the CSS is copied: change shared styles in both.
+
+- Required: `id`, `n` (name), `type` (one of `BOOK_TYPES`), `ing`, `steps`.
+- Optional: `serves`, `time`, `blurb`, `src` (source name), `url`, `by` (who added
+  it), `notes`, and `flags`, such as `["red meat"]`, for recipes that break a
+  food rule. A flag shows a heads-up; the recipe can still be added to the week.
+- `ing` is a list of `[text, key?, quantity?]`. A plain string is a subheading.
+  - With a key from `I` and a quantity in that item's unit, the line merges into
+    the shopping list. Use this wherever the item is in the catalog.
+  - With a key from `P`, it goes under "Pantry check".
+  - With the key `"skip"`, it stays off the list (water, for example).
+  - With no key, the text is listed as written under "Recipe book".
+- Write steps in our own words and credit the source. Copy quantities exactly,
+  and ask when handwriting is unclear instead of guessing.
 
 ## Checking a change
 

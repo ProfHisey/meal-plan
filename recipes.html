@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recipe book</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1c1714,#f3ede7);--mute:light-dark(#6b6058,#aa9f96);
+--line:light-dark(#eadfd7,#302824);--tint:light-dark(#fcf0ea,#1f1714);--card:light-dark(#ffffff,#1a1412);
+--red:light-dark(#c4381b,#ec6a48);--band:light-dark(#c4381b,#7c2410);--sun:#f7b924}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
+h1,h2,h3,h4{font-stretch:76%;line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(38px,7vw,60px);font-weight:900}
+h2{font-size:clamp(30px,4.4vw,42px)}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.band{background:var(--band);color:#fff;padding-block:30px 0}
+.lede{max-width:64ch;font-size:17px;margin:12px 0 20px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px;padding-bottom:16px}
+nav a[hidden],.lane[hidden]{display:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.15);font-weight:600;font-size:15px}
+nav a:hover{background:rgba(255,255,255,.28)}
+
+.sec{padding-block:44px}
+.alt{background:var(--tint)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:6px}
+.intro{color:var(--mute);max-width:70ch;font-size:17px}
+.mode{color:var(--mute);font-size:14px}
+.mode b{color:var(--ink)}
+
+.sub{color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font-size:15px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink)}
+.meta{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;background:var(--sun);color:#1c1714;font-weight:800;font-stretch:84%;padding:3px 9px;border-radius:5px;font-size:15px;align-self:flex-start}
+.add{margin-top:auto;min-height:44px;border-radius:10px;border:1.5px solid var(--red);background:transparent;color:var(--red);font-weight:700}
+.add[aria-pressed=true]{background:var(--red);color:#fff}
+[hidden]{display:none!important}
+input[type=search]{width:100%;max-width:520px;min-height:48px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 14px;margin-bottom:14px}
+.type{border-top:3px solid var(--ink);padding-top:12px;margin-top:30px}
+.type h3{font-size:26px}
+.rows{list-style:none;margin:6px 0 0;padding:0}
+.rows a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.rows b{font-size:18px;line-height:1.3}
+.rows a:hover b{text-decoration:underline}
+.rows .meta{display:block}
+.empty{color:var(--mute);margin-top:24px;font-size:17px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+#one h2{margin:8px 0;overflow-wrap:anywhere}
+.flag{margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.acts .add{margin:0;padding:0 16px}
+.cook{display:grid;gap:28px 44px;margin-top:22px}
+@media(min-width:820px){.cook{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+.cook h3{font-size:26px;border-top:3px solid var(--ink);padding-top:12px}
+.cook h4{font-size:18px;margin:18px 0 2px;color:var(--red)}
+.cook label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px;cursor:pointer}
+.cook input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--red)}
+.cook label:has(:checked){text-decoration:line-through;color:var(--mute)}
+.cook ol{margin:12px 0 0;padding-left:26px;font-size:18px}
+.cook li{margin-bottom:14px}
+.notes{white-space:pre-line;background:var(--tint);border-radius:14px;padding:16px;margin-top:24px}
+footer{padding-block:28px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Recipe book</h1>
+    <p class="lede">The favorites, all in one place. Add one to this week and its ingredients go on the shopping list.</p>
+    <nav class="scroll" aria-label="Pages"><a href="./">Meal plan</a><a href="./#list">Shopping list</a><a href="#">All recipes</a></nav>
+  </div>
+</header>
+
+<main class="sec"><div class="wrap">
+  <div id="all">
+    <label class="vh" for="q">Search recipes</label>
+    <input type="search" id="q" placeholder="Search by name or ingredient" autocomplete="off">
+    <div class="chips" id="types" role="group" aria-label="Filter by type"></div>
+    <div id="rows"></div>
+  </div>
+  <article id="one" hidden></article>
+</div></main>
+
+<script src="recipes.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fold=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const BOOK=Array.isArray(window.BOOK)?window.BOOK:[];
+const TYPES=[...new Set([...(window.BOOK_TYPES||[]),...BOOK.map(r=>r.type)])].filter(t=>BOOK.some(r=>r.type===t));
+const text=r=>fold([r.n,r.type,r.blurb||"",...r.ing.map(x=>Array.isArray(x)?x[0]:x)].join(" "));
+const meta=r=>[r.time,r.serves&&"Serves "+r.serves].filter(Boolean).join(" · ");
+const LS="airfryer-plan-v1"; /* the planner's saved week, same key as index.html */
+let type="all",lock=null;
+
+/* ---------- this week ---------- */
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"null")||{}}catch(e){return {}}}
+const picks=d=>d.plan&&Array.isArray(d.plan.bk)?d.plan.bk:[];
+function toggleWeek(id){
+  const d=load(),a=picks(d);
+  d.plan={...d.plan,bk:a.includes(id)?a.filter(x=>x!==id):[...a,id]};
+  try{localStorage.setItem(LS,JSON.stringify(d))}catch(e){$("said").textContent="This browser won't save picks. Check that private browsing is off."}
+  syncWeek();
+}
+function syncWeek(){
+  const b=$("week");if(!b)return;
+  const on=picks(load()).includes(b.dataset.id);
+  b.setAttribute("aria-pressed",String(on));b.textContent=on?"On this week ✓":"Add to this week";
+}
+
+/* ---------- keep the screen on ---------- */
+function syncAwake(){const b=$("awake");if(b){b.setAttribute("aria-pressed",String(!!lock));b.textContent=lock?"Screen stays on ✓":"Keep screen on"}}
+async function awake(){
+  if(lock){const l=lock;lock=null;await l.release()}
+  else try{const l=await navigator.wakeLock.request("screen");lock=l;l.addEventListener("release",()=>{if(lock===l)lock=null;syncAwake()})}catch(e){$("said").textContent="This phone didn't allow it. Low power mode can block it."}
+  syncAwake();
+}
+
+/* ---------- render ---------- */
+function renderAll(){
+  $("q").hidden=$("types").hidden=!BOOK.length;
+  if(!BOOK.length){$("rows").innerHTML='<p class="empty">No recipes yet. The first ones are on their way.</p>';return}
+  const words=fold($("q").value).split(/\s+/).filter(Boolean);
+  const hits=BOOK.filter(r=>(type==="all"||r.type===type)&&words.every(w=>text(r).includes(w)));
+  $("types").innerHTML=["all",...TYPES].map(t=>`<button class="chip" type="button" data-type="${esc(t)}" aria-pressed="${t===type}">${t==="all"?"All":esc(t)} <span class="sub" style="color:inherit">${t==="all"?BOOK.length:BOOK.filter(r=>r.type===t).length}</span></button>`).join("");
+  $("rows").innerHTML=TYPES.map(t=>{
+    const l=hits.filter(r=>r.type===t).sort((a,b)=>a.n.localeCompare(b.n));
+    return l.length?`<section class="type"><h3>${esc(t)}</h3><ul class="rows">${l.map(r=>`<li><a href="#${esc(r.id)}"><b>${esc(r.n)}</b><span class="meta">${esc(meta(r))}</span></a></li>`).join("")}</ul></section>`:"";
+  }).join("")||'<p class="empty">Nothing matches. Try another word, or tap All.</p>';
+}
+function renderOne(r){
+  const src=r.src||r.url,safe=/^https?:/.test(r.url||"");
+  $("one").innerHTML=`<a class="back" href="#">‹ All recipes</a>
+  <h2>${esc(r.n)}</h2>
+  <p class="meta">${esc([r.type,meta(r)].filter(Boolean).join(" · "))}</p>
+  ${src||r.by?`<p class="meta">${src?"From "+(safe?`<a href="${esc(r.url)}" rel="noopener">${esc(src)}</a>`:esc(src)):""}${src&&r.by?" · ":""}${r.by?"Added by "+esc(r.by):""}</p>`:""}
+  ${r.blurb?`<p class="intro">${esc(r.blurb)}</p>`:""}
+  ${r.flags&&r.flags.length?`<p class="flag"><span class="tag">Heads up: ${esc(r.flags.join(", "))}</span></p>`:""}
+  <div class="acts"><button class="add" type="button" id="week" data-id="${esc(r.id)}"></button>${navigator.wakeLock?'<button class="btn ghost" type="button" id="awake"></button>':""}</div>
+  <p id="said" class="meta" role="status"></p>
+  <div class="cook"><section><h3>Ingredients</h3>${r.ing.map(x=>Array.isArray(x)?`<label><input type="checkbox"><span>${esc(x[0])}</span></label>`:`<h4>${esc(x)}</h4>`).join("")}</section>
+  <section><h3>Steps</h3><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${r.notes?`<p class="notes"><b>Notes</b>\n${esc(r.notes)}</p>`:""}</section></div>`;
+  syncWeek();syncAwake();
+}
+let listY=0,open=false;
+function route(){
+  let id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  const r=BOOK.find(x=>x.id===id);
+  if(lock)awake();
+  $("all").hidden=!!r;$("one").hidden=!r;
+  document.title=r?r.n+" · Recipe book":"Recipe book";
+  if(r){renderOne(r);scrollTo({top:$("one").offsetTop-12,behavior:"instant"})}
+  else{renderAll();if(open)scrollTo({top:listY,behavior:"instant"})}
+  open=!!r;
+}
+
+document.addEventListener("click",e=>{
+  if(e.target.closest(".rows a")){listY=scrollY;return}
+  const t=e.target.closest("[data-type]");
+  if(t){type=t.dataset.type;renderAll();[...document.querySelectorAll("[data-type]")].find(b=>b.dataset.type===type).focus();return}
+  if(e.target.closest("#week"))toggleWeek($("week").dataset.id);
+  else if(e.target.closest("#awake"))awake();
+});
+$("q").addEventListener("input",renderAll);
+addEventListener("hashchange",route);
+addEventListener("pageshow",syncWeek);
+addEventListener("storage",syncWeek);
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+route();
+}
+</script>
+</body>
+</html>

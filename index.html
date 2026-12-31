@@ -34,6 +34,7 @@ button{cursor:pointer}
 .lede{max-width:64ch;font-size:17px;margin:12px 0 20px}
 .scroll{overflow-x:auto}
 nav.scroll{display:flex;gap:6px;padding-bottom:16px}
+nav a[hidden],.lane[hidden]{display:none}
 nav a{flex:none;color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.15);font-weight:600;font-size:15px}
 nav a:hover{background:rgba(255,255,255,.28)}
 
@@ -136,7 +137,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
     <h1>Air fryer meal plan</h1>
     <p class="lede">Colin's lunches get cooked once on Sunday and frozen. Lydia gets make-ahead egg breakfasts that last a week or more, plus fresh lunches without starch. Dinners for two stay easy, with shrimp and chicken thighs first. Everything comes from Aldi unless a card says Devon Market or Target.</p>
     <nav class="scroll" aria-label="Sections">
-      <a href="#week">This week</a><a href="#list">Shopping list</a><a href="#sunday">Sunday prep</a><a href="#dinners">Dinners</a><a href="#lydia-lunch">Lydia's lunches</a><a href="#breakfast">Breakfasts</a><a href="#colin-lunch">Colin's lunches</a><a href="#notes">Kitchen notes</a>
+      <a href="#week">This week</a><a href="#list">Shopping list</a><a href="#sunday">Sunday prep</a><a href="#dinners">Dinners</a><a href="#lydia-lunch">Lydia's lunches</a><a href="#breakfast">Breakfasts</a><a href="#colin-lunch">Colin's lunches</a><a href="#notes">Kitchen notes</a><a href="recipes.html" id="booklink" hidden>Recipe book</a>
     </nav>
   </div>
 </header>
@@ -154,6 +155,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
         <div class="lane" id="lane-din"></div>
         <div class="lane" id="lane-bf"></div>
         <div class="lane" id="lane-ly"></div>
+        <div class="lane" id="lane-bk" hidden></div>
       </div>
       <aside class="list" id="list" aria-labelledby="listtitle">
         <div class="listhead"><h3 id="listtitle">Shopping list</h3><span id="count" class="sub"></span></div>
@@ -292,6 +294,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
 
 <footer><div class="wrap">Protein figures are rough estimates per serving. Air fryer times are starting points: check doneness with a thermometer the first time you make each recipe.</div></footer>
 
+<script src="recipes.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -587,10 +590,13 @@ n2:"The carrots and onion keep in the dressing for 3–4 days and get better as 
 ];
 const R={};
 LUNCH.forEach(r=>{r.g="lunch";R[r.id]=r});BFAST.forEach(r=>{r.g="bf";R[r.id]=r});LYD.forEach(r=>{r.g="ly";R[r.id]=r});DIN.forEach(r=>{r.g="din";R[r.id]=r});SIDES.forEach(r=>{r.g="sd";R[r.id]=r});
+/* recipe book (recipes.js); empty if that file is missing or broken */
+const BOOK=Array.isArray(window.BOOK)?window.BOOK:[],BK={};
+BOOK.forEach(r=>{BK[r.id]=r});
 const FILTERS=[["all","All"],["shrimp","Shrimp"],["chicken","Chicken"],["fish","Fish"],["shortcut","Aldi shortcuts"],["weekend","Weekend"]];
 
 /* ---------- state ---------- */
-const DEF={lunch:"teriyaki",bf:["bites"],din:["fajitas","garlic-shrimp","honey-salmon"],ly:["salmon-salad","chicken-wraps"],sd:[]};
+const DEF={lunch:"teriyaki",bf:["bites"],din:["fajitas","garlic-shrimp","honey-salmon"],ly:["salmon-salad","chicken-wraps"],sd:[],bk:[]};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let plan=clone(DEF),checks={},extras=[],mode="connecting",db=null,planHeard=false,filter="all";
 const LS="airfryer-plan-v1";
@@ -598,9 +604,10 @@ const LS="airfryer-plan-v1";
 function clean(d){
   d=d&&typeof d==="object"?d:{};
   const ok=(a,g)=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x==="string"&&R[x]&&R[x].g===g))].slice(0,24):[];
-  return {lunch:(typeof d.lunch==="string"&&R[d.lunch]&&R[d.lunch].g==="lunch")?d.lunch:DEF.lunch,bf:ok(d.bf,"bf"),din:ok(d.din,"din"),ly:ok(d.ly,"ly"),sd:ok(d.sd,"sd")};
+  return {lunch:(typeof d.lunch==="string"&&R[d.lunch]&&R[d.lunch].g==="lunch")?d.lunch:DEF.lunch,bf:ok(d.bf,"bf"),din:ok(d.din,"din"),ly:ok(d.ly,"ly"),sd:ok(d.sd,"sd"),
+    bk:Array.isArray(d.bk)?[...new Set(d.bk.filter(x=>typeof x==="string"&&Object.hasOwn(BK,x)))].slice(0,24):[]};
 }
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||"null");if(d){plan=clean(d.plan);checks=d.checks&&typeof d.checks==="object"?d.checks:{};extras=Array.isArray(d.extras)?d.extras.filter(x=>x&&typeof x.name==="string"):[]}}catch(e){}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||"null");if(d){plan=clean({...clone(DEF),...d.plan});checks=d.checks&&typeof d.checks==="object"?d.checks:{};extras=Array.isArray(d.extras)?d.extras.filter(x=>x&&typeof x.name==="string"):[]}}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({plan,checks,extras}))}catch(e){}}
 
 function setMode(m){
@@ -613,8 +620,8 @@ function setMode(m){
 function note(t,ms){$("listnote").textContent=t;clearTimeout(note.t);note.t=setTimeout(()=>{$("listnote").textContent=""},ms||5000)}
 
 /* ---------- week links (for a plain static copy of the page) ---------- */
-const enc=p=>[p.lunch,p.bf.join(","),p.din.join(","),p.ly.join(","),p.sd.join(",")].join("~");
-function dec(s){const [l,b,d,y,z]=String(s).split("~");const sp=x=>x?x.split(","):[];return clean({lunch:l,bf:sp(b),din:sp(d),ly:sp(y),sd:sp(z)})}
+const enc=p=>[p.lunch,p.bf.join(","),p.din.join(","),p.ly.join(","),p.sd.join(","),p.bk.join(",")].join("~");
+function dec(s){const [l,b,d,y,z,k]=String(s).split("~");const sp=x=>x?x.split(","):[];return clean({lunch:l,bf:sp(b),din:sp(d),ly:sp(y),sd:sp(z),bk:sp(k)})}
 function weekURL(){return location.origin+location.pathname+"?w="+enc(plan)}
 function fail(e){if(e&&e.code==="invalid_argument"){setMode("readonly")}else{note("That change didn't save. Check your connection and try again.")}}
 
@@ -743,6 +750,10 @@ function renderBoard(){
 
   $("lane-bf").innerHTML=`<div class="lanehead"><h3>Lydia · egg breakfasts</h3><span class="sub">One batch covers a week; pick two to stock the freezer</span></div>${chips(BFAST,"bf")}`;
   $("lane-ly").innerHTML=`<div class="lanehead"><h3>Lydia · lunches</h3><span class="sub">${plan.ly.length} picked · 3 servings each · 2 covers the week</span></div>${chips(LYD,"ly")}`;
+  $("lane-bk").hidden=!BOOK.length;
+  if(BOOK.length)$("lane-bk").innerHTML=`<div class="lanehead"><h3>From the recipe book</h3><a class="sub" href="recipes.html">Browse the book</a></div>
+  ${plan.bk.length?`<ul class="drows">${plan.bk.map(id=>BK[id]).map(r=>`<li><span class="dn"><a href="recipes.html#${esc(r.id)}">${esc(r.n)}</a><span class="meta">${esc([r.type,r.time,r.serves&&"Serves "+r.serves].filter(Boolean).join(" · "))}</span></span><button class="x" type="button" data-tog="bk" data-id="${esc(r.id)}" aria-label="Remove ${esc(r.n)}">×</button></li>`).join("")}</ul>`:""}
+  <label><span class="vh">Add from the recipe book</span><select id="bkadd"><option value="">Add from the book…</option>${BOOK.filter(r=>!plan.bk.includes(r.id)).map(r=>`<option value="${esc(r.id)}">${esc(r.n)}</option>`).join("")}</select></label>`;
   if(mode==="readonly")document.querySelectorAll(".board button,.board select").forEach(b=>b.disabled=true);
 }
 
@@ -769,26 +780,36 @@ function renderSunday(){
 
 /* ---------- render: list ---------- */
 function buildList(){
-  const ids=[plan.lunch,...plan.bf,...plan.din,...plan.ly,...plan.sd],need={},pant=new Set();
+  const ids=[plan.lunch,...plan.bf,...plan.din,...plan.ly,...plan.sd],need={},pant=new Set(),book=[];
   for(const id of ids){const r=R[id];if(!r)continue;
     for(const [k,q] of r.ing){if(!need[k])need[k]={q:0,f:[]};need[k].q+=q;if(!need[k].f.includes(r.s))need[k].f.push(r.s)}
     (r.p||[]).forEach(k=>pant.add(k));
   }
-  return {need,pant};
+  /* book lines: [text, key?, qty?]. A catalog key with a qty merges, a pantry key goes to the pantry check, "skip" is left off, anything else is listed as written. */
+  for(const id of plan.bk){const r=BK[id];
+    r.ing.forEach((x,i)=>{if(!Array.isArray(x))return;const [t,k,q]=x;
+      if(k==="skip")return;
+      if(k&&Object.hasOwn(I,k)&&typeof q==="number"){if(!need[k])need[k]={q:0,f:[]};need[k].q+=q;if(!need[k].f.includes(r.n))need[k].f.push(r.n)}
+      else if(k&&Object.hasOwn(P,k))pant.add(k);
+      else book.push({k:"b-"+id+"-"+i,t,f:r.n});
+    });
+  }
+  return {need,pant,book};
 }
 function row(key,name,qty,forTxt,xid){
   const dis=mode==="readonly"?" disabled":"";
   return `<li data-k="${key}"><label><input type="checkbox" data-ck="${key}"${dis}><span class="iname">${name}</span><span class="iq">${qty}</span>${forTxt?`<span class="ifor">${forTxt}</span>`:""}</label>${xid?`<button class="x" type="button" data-x="${esc(xid)}" aria-label="Remove ${name}"${dis}>×</button>`:""}</li>`;
 }
 function renderList(){
-  const {need,pant}=buildList(),groups={};
+  const {need,pant,book}=buildList(),groups={};
   for(const k in need)(groups[I[k][1]]=groups[I[k][1]]||[]).push(k);
   let h="";
   for(const sec of SECS){const ks=groups[sec];if(!ks)continue;
     ks.sort((a,b)=>I[a][0].localeCompare(I[b][0]));
     const label=sec==="Devon Market"||sec==="Target"?sec:"Aldi · "+sec;
-    h+=`<h4 class="lsec">${label}</h4><ul class="items">${ks.map(k=>row(k,I[k][0],buyText(k,need[k].q),need[k].f.join(", "))).join("")}</ul>`;
+    h+=`<h4 class="lsec">${label}</h4><ul class="items">${ks.map(k=>row(k,I[k][0],buyText(k,need[k].q),esc(need[k].f.join(", ")))).join("")}</ul>`;
   }
+  if(book.length)h+=`<h4 class="lsec">Recipe book</h4><ul class="items">${book.map(x=>row(x.k,esc(x.t),"",esc(x.f))).join("")}</ul>`;
   if(extras.length)h+=`<h4 class="lsec">Added</h4><ul class="items">${extras.map(x=>row("x-"+x.id,esc(x.name),esc(x.store||"Aldi"),"",x.id)).join("")}</ul>`;
   if(pant.size)h+=`<details class="pantry"><summary>Pantry check (${pant.size} items)</summary><p>${[...pant].map(k=>P[k]).sort().join(" · ")}</p></details>`;
   $("listbody").innerHTML=h;
@@ -803,9 +824,11 @@ function renderAll(){renderBoard();syncCards();renderSunday();renderList()}
 
 /* ---------- copy & new week ---------- */
 function listText(){
-  const {need}=buildList(),out=[];let cur="";
+  const {need,book}=buildList(),out=[];let cur="";
   const ks=Object.keys(need).sort((a,b)=>SECS.indexOf(I[a][1])-SECS.indexOf(I[b][1])||I[a][0].localeCompare(I[b][0]));
   for(const k of ks){if(checks[k])continue;const sec=I[k][1];const lab=sec==="Devon Market"||sec==="Target"?sec:"Aldi · "+sec;if(lab!==cur){out.push("",lab);cur=lab}out.push("- "+I[k][0]+" ("+buyText(k,need[k].q)+")")}
+  const bl=book.filter(x=>!checks[x.k]);
+  if(bl.length){out.push("","Recipe book");bl.forEach(x=>out.push("- "+x.t+" ("+x.f+")"))}
   const ex=extras.filter(x=>!checks["x-"+x.id]);
   if(ex.length){out.push("","Added");ex.forEach(x=>out.push("- "+x.name+" ("+(x.store||"Aldi")+")"))}
   return out.join("\n").trim();
@@ -839,6 +862,7 @@ document.addEventListener("change",e=>{
   if(t.dataset&&t.dataset.ck){setCheck(t.dataset.ck,t.checked);return}
   if(t.id==="lunchsel"){toggle("lunch",t.value);return}
   if(t.id==="dinadd"&&t.value){toggle("din",t.value);return}
+  if(t.id==="bkadd"&&t.value){toggle("bk",t.value);return}
 });
 $("addform").addEventListener("submit",e=>{e.preventDefault();addExtra($("addname").value,$("addstore").value);$("addname").value=""});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(listText());note("List copied. Paste it into a text or a notes app.")}catch(err){note("Copying isn't allowed here. Long-press to select the list instead.")}});
@@ -866,11 +890,17 @@ async function connect(){
   },()=>{});
 }
 
+/* pick up changes made on the recipe book page or in another tab */
+function resync(){if(mode==="local"){loadLocal();renderAll()}}
+addEventListener("storage",e=>{if(e.key===LS)resync()});
+addEventListener("pageshow",e=>{if(e.persisted)resync()});
+
 /* ---------- boot ---------- */
 function start(h){
   h=h||{};
   if(typeof h.f==="string"&&FILTERS.some(([k])=>k===h.f))filter=h.f;
   if(typeof h.d==="string")$("addname").value=h.d;
+  $("booklink").hidden=!window.BOOK;
   loadLocal();
   let fromLink=false;
   try{

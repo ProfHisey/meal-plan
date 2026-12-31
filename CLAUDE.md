@@ -89,6 +89,14 @@ provides a shared database (doc `plan/week`, collections `checks` and
 `extras`). Keep that code, meaning `connect()` and the `hot` lines at the
 very end. On GitHub Pages it falls back to local mode on its own.
 
+**Tabs.** The shopping list is its own view of `index.html`, at `#list`
+(`view()`); every other hash shows the meal plan. The recipe book tab is
+`recipes.html`.
+
+**Favorites.** The ☆ on any recipe saves its id to `localStorage` key
+`airfryer-favs-v1`, on each device, with `bk:` in front for book recipes. The
+Favorites lane at the top of the board adds them to the week in one tap.
+
 **Design.** Colors are CSS variables at the top of `<style>`, written with
 `light-dark()` so dark mode follows the phone's setting. The font is Archivo
 from Google Fonts. The page has to work at phone width (375 px) without
@@ -106,6 +114,8 @@ share a look, but the CSS is copied: change shared styles in both.
 - Optional: `serves`, `time`, `blurb`, `src` (source name), `url`, `by` (who added
   it), `notes`, and `flags`, such as `["red meat"]`, for recipes that break a
   food rule. A flag shows a heads-up; the recipe can still be added to the week.
+- `tags`: any of `BOOK_TAGS`. "Air fryer" means it cooks in the air fryer; "Bulk"
+  means a big batch for leftovers or the freezer. They show as filters.
 - `ing` is a list of `[text, key?, quantity?]`. A plain string is a subheading.
   - With a key from `I` and a quantity in that item's unit, the line merges into
     the shopping list. Use this wherever the item is in the catalog.

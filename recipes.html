@@ -15,7 +15,7 @@
 --red:light-dark(#c4381b,#ec6a48);--band:light-dark(#c4381b,#7c2410);--sun:#f7b924}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
+html{scroll-padding-top:76px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
@@ -29,13 +29,14 @@ button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.band{background:var(--band);color:#fff;padding-block:30px 0}
+.band{background:var(--band);color:#fff;padding-block:30px 8px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;display:flex;justify-content:center;gap:4px;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.25)}
+.tabs a{flex:0 1 200px;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border-radius:10px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;text-align:center;line-height:1.15}
+.tabs a:hover{background:rgba(255,255,255,.15)}
+.tabs a[aria-current]{background:#fff;color:#a52d14}
+.fav{border:0;background:none;width:44px;height:44px;margin:-12px -12px -12px 0;font-size:24px;line-height:1;color:var(--mute);border-radius:10px;flex:none}
+.fav[aria-pressed=true]{color:var(--red)}
 .lede{max-width:64ch;font-size:17px;margin:12px 0 20px}
-.scroll{overflow-x:auto}
-nav.scroll{display:flex;gap:6px;padding-bottom:16px}
-nav a[hidden],.lane[hidden]{display:none}
-nav a{flex:none;color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.15);font-weight:600;font-size:15px}
-nav a:hover{background:rgba(255,255,255,.28)}
 
 .sec{padding-block:44px}
 .alt{background:var(--tint)}
@@ -55,11 +56,15 @@ nav a:hover{background:rgba(255,255,255,.28)}
 .add{margin-top:auto;min-height:44px;border-radius:10px;border:1.5px solid var(--red);background:transparent;color:var(--red);font-weight:700}
 .add[aria-pressed=true]{background:var(--red);color:#fff}
 [hidden]{display:none!important}
+.rows li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.rows .fav{margin:0}
+.rtags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#types{margin-bottom:8px}
 input[type=search]{width:100%;max-width:520px;min-height:48px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 14px;margin-bottom:14px}
 .type{border-top:3px solid var(--ink);padding-top:12px;margin-top:30px}
 .type h3{font-size:26px}
 .rows{list-style:none;margin:6px 0 0;padding:0}
-.rows a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.rows a{flex:1;padding:12px 0;text-decoration:none}
 .rows b{font-size:18px;line-height:1.3}
 .rows a:hover b{text-decoration:underline}
 .rows .meta{display:block}
@@ -83,11 +88,11 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
+<nav class="tabs" aria-label="Pages"><a href="./">Meal plan</a><a href="./#list">Shopping list</a><a href="#" aria-current>Recipe book</a></nav>
 <header class="band">
   <div class="wrap">
     <h1>Recipe book</h1>
     <p class="lede">The favorites, all in one place. Add one to this week and its ingredients go on the shopping list.</p>
-    <nav class="scroll" aria-label="Pages"><a href="./">Meal plan</a><a href="./#list">Shopping list</a><a href="#">All recipes</a></nav>
   </div>
 </header>
 
@@ -96,6 +101,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
     <label class="vh" for="q">Search recipes</label>
     <input type="search" id="q" placeholder="Search by name or ingredient" autocomplete="off">
     <div class="chips" id="types" role="group" aria-label="Filter by type"></div>
+    <div class="chips" id="tags" role="group" aria-label="Filter by tag"></div>
     <div id="rows"></div>
   </div>
   <article id="one" hidden></article>
@@ -109,10 +115,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fold=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const BOOK=Array.isArray(window.BOOK)?window.BOOK:[];
 const TYPES=[...new Set([...(window.BOOK_TYPES||[]),...BOOK.map(r=>r.type)])].filter(t=>BOOK.some(r=>r.type===t));
-const text=r=>fold([r.n,r.type,r.blurb||"",...r.ing.map(x=>Array.isArray(x)?x[0]:x)].join(" "));
-const meta=r=>[r.time,r.serves&&"Serves "+r.serves].filter(Boolean).join(" · ");
+const TAGS=[...new Set([...(window.BOOK_TAGS||[]),...BOOK.flatMap(r=>r.tags||[])])];
+const text=r=>fold([r.n,r.type,...(r.tags||[]),r.blurb||"",...r.ing.map(x=>Array.isArray(x)?x[0]:x)].join(" "));
+const meta=r=>[r.time,r.serves&&"Serves "+r.serves,...(r.tags||[])].filter(Boolean).join(" · ");
 const LS="airfryer-plan-v1"; /* the planner's saved week, same key as index.html */
-let type="all",lock=null;
+let type="all",tags=new Set(),lock=null;
+
+/* ---------- favorites (same key as index.html; "bk:" marks a book recipe) ---------- */
+const FAV="airfryer-favs-v1";
+function favs(){try{const a=JSON.parse(localStorage.getItem(FAV)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+const isFav=id=>favs().includes("bk:"+id);
+function toggleFav(id){const a=favs(),k="bk:"+id;try{localStorage.setItem(FAV,JSON.stringify(a.includes(k)?a.filter(x=>x!==k):[...a,k]))}catch(e){}syncFavs()}
+function syncFavs(){document.querySelectorAll("[data-fav]").forEach(b=>{const on=isFav(b.dataset.fav);b.setAttribute("aria-pressed",String(on));b.textContent=(on?"★":"☆")+(b.id==="favbtn"?" Favorite":"")})}
 
 /* ---------- this week ---------- */
 function load(){try{return JSON.parse(localStorage.getItem(LS)||"null")||{}}catch(e){return {}}}
@@ -139,15 +153,17 @@ async function awake(){
 
 /* ---------- render ---------- */
 function renderAll(){
-  $("q").hidden=$("types").hidden=!BOOK.length;
+  $("q").hidden=$("types").hidden=$("tags").hidden=!BOOK.length;
   if(!BOOK.length){$("rows").innerHTML='<p class="empty">No recipes yet. The first ones are on their way.</p>';return}
   const words=fold($("q").value).split(/\s+/).filter(Boolean);
-  const hits=BOOK.filter(r=>(type==="all"||r.type===type)&&words.every(w=>text(r).includes(w)));
+  const hits=BOOK.filter(r=>(type==="all"||r.type===type)&&[...tags].every(t=>t==="fav"?isFav(r.id):(r.tags||[]).includes(t))&&words.every(w=>text(r).includes(w)));
   $("types").innerHTML=["all",...TYPES].map(t=>`<button class="chip" type="button" data-type="${esc(t)}" aria-pressed="${t===type}">${t==="all"?"All":esc(t)} <span class="sub" style="color:inherit">${t==="all"?BOOK.length:BOOK.filter(r=>r.type===t).length}</span></button>`).join("");
+  $("tags").innerHTML=["fav",...TAGS].map(t=>`<button class="chip" type="button" data-tag="${esc(t)}" aria-pressed="${tags.has(t)}">${t==="fav"?"★ Favorites":esc(t)}</button>`).join("");
   $("rows").innerHTML=TYPES.map(t=>{
     const l=hits.filter(r=>r.type===t).sort((a,b)=>a.n.localeCompare(b.n));
-    return l.length?`<section class="type"><h3>${esc(t)}</h3><ul class="rows">${l.map(r=>`<li><a href="#${esc(r.id)}"><b>${esc(r.n)}</b><span class="meta">${esc(meta(r))}</span></a></li>`).join("")}</ul></section>`:"";
-  }).join("")||'<p class="empty">Nothing matches. Try another word, or tap All.</p>';
+    return l.length?`<section class="type"><h3>${esc(t)}</h3><ul class="rows">${l.map(r=>`<li><a href="#${esc(r.id)}"><b>${esc(r.n)}</b><span class="meta">${esc(meta(r))}</span></a><button class="fav" type="button" data-fav="${esc(r.id)}" aria-label="Favorite: ${esc(r.n)}"></button></li>`).join("")}</ul></section>`:"";
+  }).join("")||'<p class="empty">Nothing matches. Try another word, or turn off a filter.</p>';
+  syncFavs();
 }
 function renderOne(r){
   const src=r.src||r.url,safe=/^https?:/.test(r.url||"");
@@ -157,11 +173,11 @@ function renderOne(r){
   ${src||r.by?`<p class="meta">${src?"From "+(safe?`<a href="${esc(r.url)}" rel="noopener">${esc(src)}</a>`:esc(src)):""}${src&&r.by?" · ":""}${r.by?"Added by "+esc(r.by):""}</p>`:""}
   ${r.blurb?`<p class="intro">${esc(r.blurb)}</p>`:""}
   ${r.flags&&r.flags.length?`<p class="flag"><span class="tag">Heads up: ${esc(r.flags.join(", "))}</span></p>`:""}
-  <div class="acts"><button class="add" type="button" id="week" data-id="${esc(r.id)}"></button>${navigator.wakeLock?'<button class="btn ghost" type="button" id="awake"></button>':""}</div>
+  <div class="acts"><button class="add" type="button" id="week" data-id="${esc(r.id)}"></button><button class="btn ghost" type="button" id="favbtn" data-fav="${esc(r.id)}"></button>${navigator.wakeLock?'<button class="btn ghost" type="button" id="awake"></button>':""}</div>
   <p id="said" class="meta" role="status"></p>
   <div class="cook"><section><h3>Ingredients</h3>${r.ing.map(x=>Array.isArray(x)?`<label><input type="checkbox"><span>${esc(x[0])}</span></label>`:`<h4>${esc(x)}</h4>`).join("")}</section>
   <section><h3>Steps</h3><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${r.notes?`<p class="notes"><b>Notes</b>\n${esc(r.notes)}</p>`:""}</section></div>`;
-  syncWeek();syncAwake();
+  syncWeek();syncAwake();syncFavs();
 }
 let listY=0,open=false;
 function route(){
@@ -170,7 +186,7 @@ function route(){
   if(lock)awake();
   $("all").hidden=!!r;$("one").hidden=!r;
   document.title=r?r.n+" · Recipe book":"Recipe book";
-  if(r){renderOne(r);scrollTo({top:$("one").offsetTop-12,behavior:"instant"})}
+  if(r){renderOne(r);scrollTo({top:$("one").offsetTop-68,behavior:"instant"})}
   else{renderAll();if(open)scrollTo({top:listY,behavior:"instant"})}
   open=!!r;
 }
@@ -179,13 +195,15 @@ document.addEventListener("click",e=>{
   if(e.target.closest(".rows a")){listY=scrollY;return}
   const t=e.target.closest("[data-type]");
   if(t){type=t.dataset.type;renderAll();[...document.querySelectorAll("[data-type]")].find(b=>b.dataset.type===type).focus();return}
+  const g=e.target.closest("[data-tag]");
+  if(g){const k=g.dataset.tag;tags.has(k)?tags.delete(k):tags.add(k);renderAll();[...document.querySelectorAll("[data-tag]")].find(b=>b.dataset.tag===k).focus();return}
+  const v=e.target.closest("[data-fav]");if(v){toggleFav(v.dataset.fav);return}
   if(e.target.closest("#week"))toggleWeek($("week").dataset.id);
   else if(e.target.closest("#awake"))awake();
 });
 $("q").addEventListener("input",renderAll);
 addEventListener("hashchange",route);
-addEventListener("pageshow",syncWeek);
-addEventListener("storage",syncWeek);
+for(const ev of ["pageshow","storage"])addEventListener(ev,()=>{syncWeek();syncFavs()});
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 route();
 }

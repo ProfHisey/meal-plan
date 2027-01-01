@@ -118,9 +118,9 @@ Planner recipes get their tags from `tagsOf()`: "Air fryer" from the `af` tag,
 Fields for a `recipes.js` recipe:
 
 - Required: `id`, `n` (name), `type` (one of `BOOK_TYPES`), `ing`, `steps`.
-- Optional: `serves`, `time`, `blurb`, `src` (source name), `url`, `by` (who added
-  it), `notes`, and `flags`, such as `["red meat"]`, for recipes that break a
-  food rule. A flag shows a heads-up; the recipe can still be added to the week.
+- Optional: `s` (a short name for the Quick add button, for long names), `serves`,
+  `time`, `blurb`, `src` (source name), `url`, `by` (who added it), `notes`, and
+  `flags`, such as `["red meat"]`, for recipes that break a food rule. A flag shows a heads-up; the recipe can still be added to the week.
 - `fav: true` makes it a favorite on both phones by default.
 - `tags`: any of `BOOK_TAGS`. "Air fryer" means it cooks in the air fryer; "Bulk"
   means a big batch for leftovers or the freezer. They show as filters.
